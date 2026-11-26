@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { HashRouter, Route, Routes } from 'react-router-dom';
 import './styles.css';
 import { applyTheme, getStoredTheme } from './lib/theme';
 import { Layout } from './components/Layout';
@@ -20,7 +20,8 @@ applyTheme(getStoredTheme());
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter>
+    {/* HashRouter: funktioniert auf GitHub Pages ohne Server-Umleitungen (Adressen wie …/#/news) */}
+    <HashRouter>
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Dashboard />} />
@@ -40,6 +41,6 @@ createRoot(document.getElementById('root')!).render(
           <Route path="*" element={<div className="empty">Seite nicht gefunden.</div>} />
         </Route>
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   </StrictMode>,
 );

@@ -1,31 +1,47 @@
-// Kurs- und Preisdaten aus mehreren frei zugänglichen Quellen. Das Symbol bestimmt den Anbieter:
+// Kurs- und Preisdaten aus frei zugänglichen Quellen (ohne Schlüssel, ohne Kosten). Das Symbol bestimmt den Anbieter:
 //   "HG=F", "ALB" …      Yahoo Finance (Futures, ETFs, Aktien; verzögert)
 //   "EM:225.lcm" …       Eastmoney (Börsen-Tagesdaten chinesischer Terminbörsen und der LME)
 //   "SMI:gallium" …      Strategic Metals Invest (Händler-Referenzpreise, siehe spot.mjs)
-// Ergebnisse werden pro Symbol + Zeitraum 10 Minuten zwischengespeichert.
 
-import { getSpotQuote, getSpotStatus } from './spot.mjs';
+import { UA } from './paths.mjs';
+import { getSpotQuote } from './spot.mjs';
 
-const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) RohstoffRadar/0.2';
-const TTL_MS = 10 * 60_000;
-const cache = new Map(); // key -> { at, data }
-let lastError = null;
-let lastFetch = null;
-
-const RANGES = { '1mo': '1d', '6mo': '1d', '1y': '1d', '5y': '1wk', '10y': '1mo' };
+export const RANGES = { '1mo': '1d', '6mo': '1d', '1y': '1d', '5y': '1wk', '10y': '1mo' };
+const RANGE_DAYS = { '1mo': 31, '6mo': 183, '1y': 366, '5y': 1827, '10y': 3653 };
 
 function pct(a, b) {
   return a != null && b ? ((a - b) / b) * 100 : null;
 }
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
 // ---------------------------------------------------------------- Yahoo Finance
+
+async function fetchYahooJson(symbol, range, interval) {
+  let lastErr;
+  // query1 und query2 sind gleichwertige Spiegel; bei Drosselung (429) kurz warten und wechseln
+  for (const [i, host] of ['query1', 'query2', 'query1'].entries()) {
+    try {
+      const url = `https://${host}.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=${range}&interval=${interval}`;
+      const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/json' }, signal: AbortSignal.timeout(15_000) });
+      if (res.status === 404) {
+        const j = await res.json().catch(() => null);
+        throw Object.assign(new Error(j?.chart?.error?.description || 'Kürzel nicht gefunden'), { final: true });
+      }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    } catch (err) {
+      lastErr = err;
+      if (err.final) break;
+      await sleep(1000 * (i + 1));
+    }
+  }
+  throw lastErr;
+}
 
 async function fetchYahoo(symbol, range) {
   const interval = RANGES[range] || '1d';
-  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=${range}&interval=${interval}`;
-  const res = await fetch(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(15_000) });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const json = await res.json();
+  const json = await fetchYahooJson(symbol, range, interval);
   const r = json?.chart?.result?.[0];
   if (!r) throw new Error(json?.chart?.error?.description || 'keine Daten');
   const m = r.meta || {};
@@ -87,9 +103,18 @@ async function fetchEastmoney(symbol, range) {
   if (!/^\d{1,4}\.[A-Za-z0-9]{1,12}$/.test(secid)) throw new Error('ungültiges Eastmoney-Symbol');
   const [klt, lmt] = EM_RANGE[range] || EM_RANGE['1y'];
   const url = `https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=${secid}&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&klt=${klt}&fqt=0&end=20500101&lmt=${lmt}`;
-  const res = await fetch(url, { headers: { 'User-Agent': UA, Referer: 'https://quote.eastmoney.com/' }, signal: AbortSignal.timeout(15_000) });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const json = await res.json();
+  let json;
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const res = await fetch(url, { headers: { 'User-Agent': UA, Referer: 'https://quote.eastmoney.com/' }, signal: AbortSignal.timeout(15_000) });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      json = await res.json();
+      break;
+    } catch (err) {
+      if (attempt >= 3) throw err;
+      await sleep(1500 * attempt);
+    }
+  }
   const d = json?.data;
   if (!d?.klines?.length) throw new Error('keine Daten');
   // Zeile: Datum, Eröffnung, Schluss, Hoch, Tief
@@ -126,39 +151,47 @@ async function fetchEastmoney(symbol, range) {
   };
 }
 
-// ---------------------------------------------------------------- Dispatcher
+// ---------------------------------------------------------------- Öffentliche Funktionen
 
-function fetchSymbol(symbol, range) {
+export function fetchQuote(symbol, range) {
   if (symbol.startsWith('EM:')) return fetchEastmoney(symbol, range);
   if (symbol.startsWith('SMI:')) return getSpotQuote(symbol, range);
   return fetchYahoo(symbol, range);
 }
 
-export async function getQuotes(symbols, range = '1y') {
-  if (!RANGES[range]) range = '1y';
+/** Leitet aus einem längeren Tagesverlauf (1y) einen kürzeren Zeitraum (1mo, 6mo) ab. */
+export function deriveRange(q, range) {
+  if (!q || q.error || !q.series?.length) return { ...q, range };
+  const end = q.series.at(-1)[0];
+  const series = q.series.filter(([t]) => t >= end - RANGE_DAYS[range] * 86_400_000);
+  const thin = series.length < 2;
+  return {
+    ...q,
+    range,
+    series,
+    perfRange: thin ? null : pct(q.price, series[0][1]),
+  };
+}
+
+/** Lädt viele Symbole mit begrenzter Parallelität. Fehler werden je Symbol zurückgegeben. */
+export async function fetchMany(symbols, range, concurrency = 4) {
   const out = {};
+  const errors = [];
   const queue = [...new Set(symbols)];
   const worker = async () => {
     while (queue.length) {
       const s = queue.shift();
-      const key = `${s}|${range}`;
-      const hit = cache.get(key);
-      if (hit && Date.now() - hit.at < TTL_MS) { out[s] = hit.data; continue; }
       try {
-        const data = await fetchSymbol(s, range);
-        cache.set(key, { at: Date.now(), data });
-        out[s] = data;
-        lastFetch = new Date().toISOString();
+        out[s] = await fetchQuote(s, range);
       } catch (err) {
-        lastError = { symbol: s, error: String(err?.message || err), at: new Date().toISOString() };
-        out[s] = hit ? { ...hit.data, stale: true } : { symbol: s, error: String(err?.message || err) };
+        const error = String(err?.message || err);
+        errors.push({ symbol: s, error });
+        out[s] = { symbol: s, error };
       }
+      // Yahoo nicht zu schnell hintereinander anfragen
+      if (!s.startsWith('SMI:')) await sleep(150);
     }
   };
-  await Promise.all(Array.from({ length: 5 }, worker));
-  return { source: 'Yahoo Finance, Eastmoney, Strategic Metals Invest (verzögert, ohne Gewähr)', fetchedAt: new Date().toISOString(), quotes: out };
-}
-
-export function getQuoteStatus() {
-  return { cached: cache.size, lastFetch, lastError, spot: getSpotStatus() };
+  await Promise.all(Array.from({ length: concurrency }, worker));
+  return { quotes: out, errors };
 }

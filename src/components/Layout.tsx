@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
-import { useNews, useWatchlist } from '../lib/api';
+import { dataAge, useDataStatus, useNews, useWatchlist } from '../lib/api';
 import { applyTheme, getStoredTheme, type ThemeMode } from '../lib/theme';
 import { fmtDate } from '../lib/format';
 import { COMMODITIES } from '../data/commodities';
@@ -18,7 +18,9 @@ const NAV: { to: string; label: string; ico: string; end?: boolean; badge?: bool
 ];
 
 export function Layout() {
-  const { newCount, lastRefresh, error } = useNews();
+  const { newCount, error } = useNews();
+  const { status } = useDataStatus();
+  const age = dataAge(status);
   const wl = useWatchlist();
   const [theme, setTheme] = useState<ThemeMode>(getStoredTheme());
   const loc = useLocation();
@@ -58,7 +60,11 @@ export function Layout() {
             ))}
           </div>
           <div className="hide-m">
-            {error ? <span style={{ color: 'var(--critical-text)' }}>⚠ API offline</span> : <>News aktualisiert: {fmtDate(lastRefresh, true)}</>}
+            {error
+              ? <span style={{ color: 'var(--critical-text)' }}>⚠ Daten nicht ladbar</span>
+              : age.overdue
+                ? <NavLink to="/quellen" style={{ color: 'var(--critical-text)' }}>⚠ Daten seit {fmtDate(status?.generatedAt, true)} nicht aktualisiert</NavLink>
+                : <>Daten aktualisiert: {fmtDate(status?.generatedAt, true)}</>}
           </div>
           <div className="hide-m">Keine Anlageberatung. Daten ohne Gewähr.</div>
         </div>

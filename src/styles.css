@@ -248,7 +248,6 @@ tr.clickable:hover td { background: var(--surface-2); }
 .impact.down { border-left-color: var(--div-pos); }
 .impact .chain { color: var(--text-muted); }
 .news-summary { font-size: 13px; color: var(--text-secondary); }
-.chip.method.ai { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 
 /* ---------- Watchlist & Alarme */
 .alert-banner { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; border: 1px solid var(--critical); background: color-mix(in srgb, var(--critical) 8%, var(--surface-1)); border-radius: 10px; padding: 10px 14px; font-size: 13px; }

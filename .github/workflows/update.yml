@@ -1,0 +1,96 @@
+# Rohstoff-Radar: Daten abrufen und die App auf GitHub Pages veröffentlichen – komplett kostenlos.
+#
+# Ablauf je Lauf (alle 15 Minuten, zusätzlich nach jedem Push auf main und per Hand unter "Actions"):
+#   1. letzten Datenstand aus dem Branch "data" laden (enthält z. B. "firstSeen" der Meldungen)
+#   2. Nachrichten (Google/Bing News RSS) und Kurse (Yahoo, Eastmoney, Strategic Metals Invest) abrufen
+#   3. neuen Datenstand in den Branch "data" schreiben (immer nur ein Commit, das Repository wächst nicht)
+#   4. App bauen und auf GitHub Pages veröffentlichen
+#
+# Kosten: keine. GitHub Actions ist für öffentliche Repositories unbegrenzt kostenlos, GitHub Pages ebenso.
+# Es wird kein API-Schlüssel und keine kostenpflichtige KI benötigt.
+
+name: Daten aktualisieren
+
+on:
+  schedule:
+    # alle 15 Minuten, bewusst nicht zur vollen Stunde (dann sind GitHubs Server am vollsten)
+    - cron: '7,22,37,52 * * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # Branch "data" schreiben
+  pages: write      # auf GitHub Pages veröffentlichen
+  id-token: write   # von deploy-pages verlangt
+  actions: write    # Zeitplan aktiv halten (siehe letzter Schritt)
+
+concurrency:
+  group: rohstoff-radar-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Abhängigkeiten installieren
+        run: npm ci --no-audit --no-fund
+
+      - name: Letzten Datenstand laden (Branch "data")
+        run: |
+          mkdir -p public/data
+          if git ls-remote --exit-code --heads origin data >/dev/null 2>&1; then
+            git fetch --depth=1 origin data
+            git archive --format=tar FETCH_HEAD | tar -x -C public/data
+            echo "Datenstand geladen: $(ls public/data | tr '\n' ' ')"
+          else
+            echo "Noch kein Branch 'data' – erster Lauf beginnt mit leerem Datenstand."
+          fi
+
+      - name: Nachrichten und Kurse abrufen
+        run: npm run data
+
+      - name: Neuen Datenstand speichern (Branch "data")
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd public/data
+          git init -q -b data
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Datenstand $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data
+          rm -rf .git
+
+      - name: App bauen
+        run: npx vite build
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Auf GitHub Pages veröffentlichen
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      # GitHub pausiert Zeitpläne in Repositories ohne Aktivität nach 60 Tagen. Das erneute Aktivieren
+      # über die API setzt diese Frist zurück, damit die App dauerhaft aktuell bleibt.
+      - name: Zeitplan aktiv halten
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/update.yml/enable" --silent

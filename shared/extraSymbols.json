@@ -1,0 +1,6 @@
+{
+  "_info": "Zusätzliche Yahoo-Finance-Kürzel für die Watchlist (z. B. GC=F für Gold, RIO, 7203.T). Die Daten-Pipeline ruft sie bei jedem Lauf mit ab; danach lassen sie sich in der App zur Watchlist hinzufügen. Präfix EM: = Eastmoney-Kontrakt, SMI: = Händler-Referenzpreis.",
+  "symbols": [
+    { "symbol": "GC=F", "label": "Gold-Future (COMEX)" }
+  ]
+}

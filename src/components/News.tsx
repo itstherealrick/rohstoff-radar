@@ -17,17 +17,15 @@ export function NewsEntry({ item, isNew, showImpact = true }: { item: NewsItem; 
         <span>· {item.lang === 'de' ? 'DE' : 'EN'}</span>
         <span className="chip" style={{ padding: '0 8px' }}>{a.category}</span>
         <span
-          className={`chip method ${a.method === 'KI' ? 'ai' : ''}`}
+          className="chip method"
           style={{ padding: '0 8px' }}
-          title={a.method === 'KI'
-            ? `Von Claude eingeordnet auf Basis: ${a.basis}. Sicherheit: ${a.confidence}.`
-            : 'Regelbasiert eingeordnet (Schlagwörter in Überschrift und Textauszug)'}
+          title={`Regelbasiert eingeordnet auf Basis: ${a.basis}. Sicherheit: ${a.confidence}.${a.reasoning ? ` ${a.reasoning}` : ''}`}
         >
-          {a.method === 'KI' ? `KI · ${a.basis}` : 'Regeln'}
+          Sicherheit: {a.confidence}
         </span>
       </div>
       <a className="news-title" href={item.url || item.link} target="_blank" rel="noreferrer">{item.title}</a>
-      {a.summary ? <p className="news-summary">{a.summary}</p> : item.snippet && showImpact && <p className="news-summary muted">{item.snippet}</p>}
+      {item.snippet && showImpact && item.snippet !== item.title && <p className="news-summary muted">{item.snippet}</p>}
       {(a.commodities.length > 0 || a.companies.length > 0) && (
         <div className="row" style={{ gap: 6 }}>
           {a.commodities.map((id) => COMMODITY_BY_ID[id] && (
@@ -40,9 +38,9 @@ export function NewsEntry({ item, isNew, showImpact = true }: { item: NewsItem; 
       )}
       {showImpact && a.commodities.length > 0 && (
         <div className={`impact ${dirCls}`}>
-          <div><strong>Mögliche Wirkung:</strong> {a.explanation}{a.confidence && <span className="muted"> · Sicherheit: {a.confidence}</span>}</div>
-          {a.reasoning && <div className="chain">→ {a.reasoning}</div>}
-          {a.chain.filter((_, i) => i !== 1 && !(a.reasoning && i === 0)).map((c) => <div key={c} className="chain">→ {c}</div>)}
+          <div><strong>Mögliche Wirkung:</strong> {a.explanation}<span className="muted"> · Sicherheit: {a.confidence}</span></div>
+          {a.reasoning && <div className="chain muted">🔎 {a.reasoning}</div>}
+          {a.chain.filter((_, i) => i !== 1).map((c) => <div key={c} className="chain">→ {c}</div>)}
         </div>
       )}
     </article>

@@ -1581,5 +1581,415 @@
    "id": "robotics",
    "name": "Robotik & Automation"
   }
+ ],
+ "symbols": [
+  {
+   "symbol": "HG=F",
+   "label": "COMEX Kupfer-Future (USD/lb)"
+  },
+  {
+   "symbol": "COPX",
+   "label": "Global X Copper Miners ETF"
+  },
+  {
+   "symbol": "EM:225.lcm",
+   "label": "Lithiumcarbonat-Future, Guangzhou Futures Exchange (CNY/t)"
+  },
+  {
+   "symbol": "LTH=F",
+   "label": "Lithiumhydroxid CIF China/Japan/Korea, CME (USD/kg)"
+  },
+  {
+   "symbol": "LIT",
+   "label": "Global X Lithium & Battery Tech ETF"
+  },
+  {
+   "symbol": "ALB",
+   "label": "Albemarle (größter westlicher Produzent)"
+  },
+  {
+   "symbol": "EM:109.LNKT",
+   "label": "LME Nickel, 3 Monate (USD/t)"
+  },
+  {
+   "symbol": "EM:113.nim",
+   "label": "Nickel-Future, Shanghai Futures Exchange (CNY/t)"
+  },
+  {
+   "symbol": "VALE",
+   "label": "Vale (großer westlicher Nickelproduzent)"
+  },
+  {
+   "symbol": "NIC.AX",
+   "label": "Nickel Industries (Indonesien-Hütten)"
+  },
+  {
+   "symbol": "COB=F",
+   "label": "Kobaltmetall (Fastmarkets), CME-Future (USD/lb)"
+  },
+  {
+   "symbol": "603993.SS",
+   "label": "CMOC (größter Kobaltproduzent, DR Kongo)"
+  },
+  {
+   "symbol": "GLEN.L",
+   "label": "Glencore (Kupfer/Kobalt, DR Kongo)"
+  },
+  {
+   "symbol": "SYR.AX",
+   "label": "Syrah Resources (Balama, Mosambik)"
+  },
+  {
+   "symbol": "EM:115.SMM",
+   "label": "Silicomangan-Future, Zhengzhou Commodity Exchange (CNY/t)"
+  },
+  {
+   "symbol": "S32.AX",
+   "label": "South32 (Manganminen in Südafrika und Australien)"
+  },
+  {
+   "symbol": "SMI:neodymium",
+   "label": "Neodym-Metall, Händler-Referenzpreis (USD/kg)"
+  },
+  {
+   "symbol": "SMI:praseodymium",
+   "label": "Praseodym-Metall, Händler-Referenzpreis (USD/kg)"
+  },
+  {
+   "symbol": "SMI:dysprosium",
+   "label": "Dysprosium-Metall, Händler-Referenzpreis (USD/kg)"
+  },
+  {
+   "symbol": "SMI:terbium",
+   "label": "Terbium-Metall, Händler-Referenzpreis (USD/kg)"
+  },
+  {
+   "symbol": "REMX",
+   "label": "VanEck Rare Earth & Strategic Metals ETF"
+  },
+  {
+   "symbol": "MP",
+   "label": "MP Materials (größter US-Produzent)"
+  },
+  {
+   "symbol": "LYC.AX",
+   "label": "Lynas (größter Produzent außerhalb Chinas)"
+  },
+  {
+   "symbol": "SMI:gallium",
+   "label": "Gallium-Metall, Händler-Referenzpreis (USD/kg)"
+  },
+  {
+   "symbol": "SMI:germanium",
+   "label": "Germanium-Metall, Händler-Referenzpreis (USD/kg)"
+  },
+  {
+   "symbol": "UMI.BR",
+   "label": "Umicore (Germanium-Verarbeitung, Belgien)"
+  },
+  {
+   "symbol": "TECK",
+   "label": "Teck Resources (Germanium aus Zinkhütte Trail)"
+  },
+  {
+   "symbol": "SMI:antimony",
+   "label": "Antimon-Metall, Händler-Referenzpreis (USD/kg)"
+  },
+  {
+   "symbol": "PPTA",
+   "label": "Perpetua Resources (Stibnite, Idaho)"
+  },
+  {
+   "symbol": "UAMY",
+   "label": "United States Antimony"
+  },
+  {
+   "symbol": "ALM",
+   "label": "Almonty Industries (Sangdong, Südkorea)"
+  },
+  {
+   "symbol": "SI=F",
+   "label": "COMEX Silber-Future (USD/oz)"
+  },
+  {
+   "symbol": "EM:113.agm",
+   "label": "Silber-Future, Shanghai Futures Exchange (CNY/kg)"
+  },
+  {
+   "symbol": "SLV",
+   "label": "iShares Silver Trust (physisch besichert)"
+  },
+  {
+   "symbol": "U-UN.TO",
+   "label": "Sprott Physical Uranium Trust (hält physisches U3O8, CAD)"
+  },
+  {
+   "symbol": "UX=F",
+   "label": "UxC Uran-U3O8-Future, CME (USD/lb)"
+  },
+  {
+   "symbol": "URA",
+   "label": "Global X Uranium ETF"
+  },
+  {
+   "symbol": "FCX",
+   "label": "Freeport-McMoRan"
+  },
+  {
+   "symbol": "SCCO",
+   "label": "Southern Copper"
+  },
+  {
+   "symbol": "BHP",
+   "label": "BHP Group"
+  },
+  {
+   "symbol": "RIO",
+   "label": "Rio Tinto"
+  },
+  {
+   "symbol": "ANTO.L",
+   "label": "Antofagasta"
+  },
+  {
+   "symbol": "IVN.TO",
+   "label": "Ivanhoe Mines"
+  },
+  {
+   "symbol": "2899.HK",
+   "label": "Zijin Mining"
+  },
+  {
+   "symbol": "NDA.DE",
+   "label": "Aurubis"
+  },
+  {
+   "symbol": "PRY.MI",
+   "label": "Prysmian"
+  },
+  {
+   "symbol": "SQM",
+   "label": "SQM"
+  },
+  {
+   "symbol": "PLS.AX",
+   "label": "PLS Group (Pilbara Minerals)"
+  },
+  {
+   "symbol": "MIN.AX",
+   "label": "Mineral Resources"
+  },
+  {
+   "symbol": "002460.SZ",
+   "label": "Ganfeng Lithium"
+  },
+  {
+   "symbol": "002466.SZ",
+   "label": "Tianqi Lithium"
+  },
+  {
+   "symbol": "LAC",
+   "label": "Lithium Americas"
+  },
+  {
+   "symbol": "VUL.AX",
+   "label": "Vulcan Energy"
+  },
+  {
+   "symbol": "603799.SS",
+   "label": "Zhejiang Huayou Cobalt"
+  },
+  {
+   "symbol": "300750.SZ",
+   "label": "CATL"
+  },
+  {
+   "symbol": "1211.HK",
+   "label": "BYD"
+  },
+  {
+   "symbol": "373220.KS",
+   "label": "LG Energy Solution"
+  },
+  {
+   "symbol": "6752.T",
+   "label": "Panasonic Holdings"
+  },
+  {
+   "symbol": "TSLA",
+   "label": "Tesla"
+  },
+  {
+   "symbol": "NIO",
+   "label": "NIO"
+  },
+  {
+   "symbol": "VOW3.DE",
+   "label": "Volkswagen"
+  },
+  {
+   "symbol": "BMW.DE",
+   "label": "BMW"
+  },
+  {
+   "symbol": "MBG.DE",
+   "label": "Mercedes-Benz Group"
+  },
+  {
+   "symbol": "ILU.AX",
+   "label": "Iluka Resources"
+  },
+  {
+   "symbol": "600111.SS",
+   "label": "China Northern Rare Earth"
+  },
+  {
+   "symbol": "NEO.TO",
+   "label": "Neo Performance Materials"
+  },
+  {
+   "symbol": "USAR",
+   "label": "USA Rare Earth"
+  },
+  {
+   "symbol": "ARU.AX",
+   "label": "Arafura Rare Earths"
+  },
+  {
+   "symbol": "UUUU",
+   "label": "Energy Fuels"
+  },
+  {
+   "symbol": "4063.T",
+   "label": "Shin-Etsu Chemical"
+  },
+  {
+   "symbol": "NVX.AX",
+   "label": "NOVONIX"
+  },
+  {
+   "symbol": "GPH.V",
+   "label": "Graphite One"
+  },
+  {
+   "symbol": "010130.KS",
+   "label": "Korea Zinc"
+  },
+  {
+   "symbol": "SAND.ST",
+   "label": "Sandvik"
+  },
+  {
+   "symbol": "IFX.DE",
+   "label": "Infineon Technologies"
+  },
+  {
+   "symbol": "RHM.DE",
+   "label": "Rheinmetall"
+  },
+  {
+   "symbol": "HAG.DE",
+   "label": "Hensoldt"
+  },
+  {
+   "symbol": "LMT",
+   "label": "Lockheed Martin"
+  },
+  {
+   "symbol": "RTX",
+   "label": "RTX"
+  },
+  {
+   "symbol": "ENR.DE",
+   "label": "Siemens Energy"
+  },
+  {
+   "symbol": "VWS.CO",
+   "label": "Vestas Wind Systems"
+  },
+  {
+   "symbol": "FRES.L",
+   "label": "Fresnillo"
+  },
+  {
+   "symbol": "KGH.WA",
+   "label": "KGHM Polska Miedź"
+  },
+  {
+   "symbol": "PAAS",
+   "label": "Pan American Silver"
+  },
+  {
+   "symbol": "CDE",
+   "label": "Coeur Mining"
+  },
+  {
+   "symbol": "HL",
+   "label": "Hecla Mining"
+  },
+  {
+   "symbol": "AG",
+   "label": "First Majestic Silver"
+  },
+  {
+   "symbol": "WPM",
+   "label": "Wheaton Precious Metals"
+  },
+  {
+   "symbol": "601012.SS",
+   "label": "LONGi Green Energy Technology"
+  },
+  {
+   "symbol": "ERA.PA",
+   "label": "Eramet"
+  },
+  {
+   "symbol": "JMS.AX",
+   "label": "Jupiter Mines"
+  },
+  {
+   "symbol": "E25.AX",
+   "label": "Element 25"
+  },
+  {
+   "symbol": "ARI.JO",
+   "label": "African Rainbow Minerals"
+  },
+  {
+   "symbol": "CCJ",
+   "label": "Cameco"
+  },
+  {
+   "symbol": "KAP.IL",
+   "label": "NAC Kazatomprom"
+  },
+  {
+   "symbol": "NXE",
+   "label": "NexGen Energy"
+  },
+  {
+   "symbol": "PDN.AX",
+   "label": "Paladin Energy"
+  },
+  {
+   "symbol": "UEC",
+   "label": "Uranium Energy"
+  },
+  {
+   "symbol": "LEU",
+   "label": "Centrus Energy"
+  },
+  {
+   "symbol": "DNN",
+   "label": "Denison Mines"
+  },
+  {
+   "symbol": "BOE.AX",
+   "label": "Boss Energy"
+  },
+  {
+   "symbol": "CEG",
+   "label": "Constellation Energy"
+  }
  ]
 }

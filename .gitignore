@@ -1,4 +1,7 @@
 node_modules/
 dist/
-server/.cache/
+# von der Daten-Pipeline erzeugt (online im Branch "data")
+public/data/
+# alter Cache des früheren API-Servers
+server/
 *.log

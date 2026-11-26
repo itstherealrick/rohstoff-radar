@@ -3,7 +3,8 @@ import { COMMODITIES, COMMODITY_BY_ID } from '../data/commodities';
 import { Card, SourceTag } from '../components/ui';
 import { NewsEntry } from '../components/News';
 import { EChart } from '../components/EChart';
-import { useBriefing, useNews, type NewsItem } from '../lib/api';
+import { useDataStatus, useNews, type NewsItem } from '../lib/api';
+import { buildBriefing } from '../lib/briefing';
 import { analyzeNews, type NewsCategory } from '../lib/impact';
 import { axisStyle, baseChart, useTokens } from '../lib/theme';
 import { fmtDate } from '../lib/format';
@@ -32,10 +33,12 @@ export function NewsPage() {
     (!dir || String(a.direction) === dir) &&
     (!lang || it.lang === lang) &&
     (!onlyNew || news.isNew(it)) &&
-    (!q || `${it.title} ${it.snippet ?? ''} ${it.ai?.summary ?? ''}`.toLowerCase().includes(q.toLowerCase())),
+    (!q || `${it.title} ${it.snippet ?? ''}`.toLowerCase().includes(q.toLowerCase())),
   );
   const categories = [...new Set(analyzed.map((x) => x.a.category))].sort() as NewsCategory[];
-  const kiCount = analyzed.filter((x) => x.a.method === 'KI').length;
+  const conf = { hoch: 0, mittel: 0, niedrig: 0 };
+  analyzed.forEach((x) => { conf[x.a.confidence]++; });
+  const { status } = useDataStatus();
 
   const sentiment = useMemo(() => {
     const rows = COMMODITIES.map((c) => {
@@ -62,11 +65,11 @@ export function NewsPage() {
       <div className="page-head">
         <div>
           <h1>Nachrichten & Entwicklungen</h1>
-          <p className="sub">Aktuelle Meldungen zu Rohstoffen, Unternehmen, Technologien und Geopolitik – automatisch zugeordnet und mit möglicher Marktwirkung eingeordnet. Der Server lädt alle 15 Minuten neu, diese Seite alle 5 Minuten.</p>
+          <p className="sub">Aktuelle Meldungen zu Rohstoffen, Unternehmen, Technologien und Geopolitik – automatisch zugeordnet und mit möglicher Marktwirkung eingeordnet. Die Daten werden {status ? `alle ${status.intervalMin} Minuten` : 'regelmäßig'} automatisch abgerufen, diese Seite lädt alle 5 Minuten nach.</p>
         </div>
         <div className="row">
           <span className="small muted">Stand: {fmtDate(news.lastRefresh, true)}</span>
-          <button className="btn" onClick={() => news.refresh()} disabled={news.loading}>{news.loading ? 'Lädt …' : '↻ Jetzt aktualisieren'}</button>
+          <button className="btn" onClick={() => news.refresh()} disabled={news.loading}>{news.loading ? 'Lädt …' : '↻ Neu laden'}</button>
           <button className="btn" onClick={() => news.markAllSeen()} disabled={!news.newCount}>Alle als gelesen ({news.newCount})</button>
         </div>
       </div>
@@ -105,13 +108,13 @@ export function NewsPage() {
           <div className="mt-s"><SourceTag ids="gnews" /></div>
         </Card>
         <div className="stack">
-          <Card title="Nachrichtenlage je Rohstoff" subtitle="Anzahl Meldungen nach erkannter Preiswirkung (KI-Einordnung, sonst Regeln)">
+          <Card title="Nachrichtenlage je Rohstoff" subtitle="Anzahl Meldungen nach erkannter Preiswirkung (regelbasierte Einordnung)">
             <EChart option={sentiment} height={380} onEvents={{ click: (p) => setCommodity(COMMODITIES.find((c) => c.name === p.name)?.id ?? '') }} />
           </Card>
           <Card title="So funktioniert die Einordnung">
             <ul className="small secondary" style={{ margin: 0, paddingLeft: 18 }}>
-              <li><strong>KI-Einordnung ({kiCount} von {news.items.length}):</strong> Claude liest Überschrift, Textauszug und – wenn abrufbar – den Artikeltext, fasst die Meldung auf Deutsch zusammen und bestimmt Rohstoffe, Unternehmen, Kategorie, Preisrichtung und die Sicherheit dieser Einschätzung. Die Grundlage steht an jeder Meldung („KI · Artikeltext“).</li>
-              <li><strong>Regeln (übrige Meldungen):</strong> Schlagwörter in Überschrift und Textauszug – z. B. „export ban“ → Exportkontrolle → Preisdruck ↑. Greift, solange keine KI-Einordnung vorliegt oder kein API-Schlüssel hinterlegt ist.</li>
+              <li><strong>Regeln statt KI (kostenlos):</strong> gewichtete Schlagwörter auf Deutsch und Englisch in Überschrift und Textauszug, Treffer in der Überschrift zählen doppelt. Beispiel: „export ban“ → Exportkontrolle → Preisdruck ↑; „lifts ban“ → Lockerung → Preisdruck ↓. Die erkannten Begriffe stehen an jeder Meldung.</li>
+              <li><strong>Sicherheit:</strong> hoch {conf.hoch} · mittel {conf.mittel} · niedrig {conf.niedrig}. „Hoch“ heißt: Rohstoff in der Überschrift und eindeutige Kategorie.</li>
               <li><strong>Wirkungskette:</strong> betroffene Industrien und Unternehmen aus dem Abhängigkeitsmodell der App.</li>
               <li>Einordnungen zeigen mögliche Wirkungen, keine Prognosen – im Zweifel die Originalmeldung lesen.</li>
             </ul>
@@ -128,57 +131,39 @@ export function NewsPage() {
 }
 
 function BriefingCard({ items, onCommodity }: { items: NewsItem[]; onCommodity: (id: string) => void }) {
-  const b = useBriefing();
-  const byId = new Map(items.map((it) => [it.id, it]));
-  if (!b.status) return null;
-  if (!b.enabled) {
-    return (
-      <div className="callout">
-        <strong>KI-Lagebild und KI-Einordnung sind aus.</strong> Bis dahin werden Meldungen über Schlagwortregeln eingeordnet.
-        {b.status.disabledReason
-          ? <> Grund: {b.status.disabledReason}.</>
-          : <> Zum Einschalten vor dem Start des Servers die Umgebungsvariable <code>ANTHROPIC_API_KEY</code> setzen (siehe README).</>}
-      </div>
-    );
-  }
-  const br = b.briefing;
+  const br = useMemo(() => buildBriefing(items), [items]);
+  if (!items.length) return null;
   return (
     <Card
       title="Lagebild der Woche"
-      subtitle={br ? `KI-Zusammenfassung von ${br.itemCount} eingeordneten Meldungen der letzten 7 Tage · erstellt ${fmtDate(br.generatedAt, true)}` : 'Wird erstellt, sobald genug Meldungen eingeordnet sind …'}
-      right={<button className="btn small" onClick={() => b.refresh()} disabled={b.loading}>{b.loading ? 'Erstellt …' : '↻ Neu erstellen'}</button>}
+      subtitle={`Automatisch berechnet aus ${br.itemCount} Meldungen der letzten 7 Tage (Vergleich: Vorwoche) · ohne KI`}
     >
-      {b.status.lastError && <div className="callout warn" style={{ marginBottom: 8 }}>Letzter Fehler der KI-Einordnung: {b.status.lastError.message}</div>}
-      {br && (
-        <>
-          <p className="secondary">{br.overall}</p>
-          <div className="grid g3 mt">
-            {br.commodities.map((c) => {
-              const cm = COMMODITY_BY_ID[c.id];
-              if (!cm) return null;
-              return (
-                <div key={c.id} className="card" style={{ boxShadow: 'none', padding: '10px 12px' }}>
-                  <div className="row between">
-                    <button className="chip" onClick={() => onCommodity(c.id)} title="Meldungen filtern">{cm.name}</button>
-                    <span className={`small ${c.direction === 1 ? 'down' : c.direction === -1 ? 'up' : 'muted'}`}>
-                      {c.direction === 1 ? '▲ Preisdruck ↑' : c.direction === -1 ? '▼ Preisdruck ↓' : '■ gemischt'}
-                    </span>
-                  </div>
-                  <p className="small secondary mt-s">{c.summary}</p>
-                  {c.keyItemIds.length > 0 && (
-                    <ul className="xs" style={{ margin: '6px 0 0', paddingLeft: 16 }}>
-                      {c.keyItemIds.map((id) => byId.get(id)).filter(Boolean).map((it) => (
-                        <li key={it!.id}><a href={it!.url || it!.link} target="_blank" rel="noreferrer">{it!.title}</a></li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </>
-      )}
-      <div className="mt-s"><SourceTag ids="claude" prefix="Erstellt mit" /> <span className="xs muted">Modell {br?.model ?? b.status.model} · {b.status.analyzed} Meldungen eingeordnet, {b.status.pending} ausstehend</span></div>
+      <p className="secondary">{br.overall}</p>
+      <div className="grid g3 mt">
+        {br.commodities.map((c) => {
+          const cm = COMMODITY_BY_ID[c.id];
+          if (!cm) return null;
+          return (
+            <div key={c.id} className="card" style={{ boxShadow: 'none', padding: '10px 12px' }}>
+              <div className="row between">
+                <button className="chip" onClick={() => onCommodity(c.id)} title="Meldungen filtern">{cm.name}</button>
+                <span className={`small ${c.direction === 1 ? 'down' : c.direction === -1 ? 'up' : 'muted'}`}>
+                  {c.direction === 1 ? '▲ Preisdruck ↑' : c.direction === -1 ? '▼ Preisdruck ↓' : '■ gemischt'}
+                </span>
+              </div>
+              <p className="small secondary mt-s">{c.summary}</p>
+              {c.keyItems.length > 0 && (
+                <ul className="xs" style={{ margin: '6px 0 0', paddingLeft: 16 }}>
+                  {c.keyItems.map((it) => (
+                    <li key={it.id}><a href={it.url || it.link} target="_blank" rel="noreferrer">{it.title}</a></li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          );
+        })}
+      </div>
+      <div className="mt-s xs muted">Richtung = gewichtete Mehrheit der Meldungen (Sicherheit hoch ×3, mittel ×2, niedrig ×1), erst ab deutlichem Übergewicht. Zeigt die Nachrichtenlage, keine Prognose.</div>
     </Card>
   );
 }

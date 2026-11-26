@@ -4,7 +4,7 @@ import { COMMODITIES, COMMODITY_BY_ID } from '../data/commodities';
 import { COMPANIES, INDICATORS } from '../data/companies';
 import { Card, Change, SourceTag } from '../components/ui';
 import { LiveLine } from '../components/charts';
-import { useQuotes, useWatchlist, type AlertType, type Quote } from '../lib/api';
+import { useDataStatus, useQuotes, useWatchlist, type AlertType, type Quote } from '../lib/api';
 import { fmtDate, fmtNum, fmtPrice } from '../lib/format';
 
 const TYPE_LABEL: Record<AlertType, string> = {
@@ -16,13 +16,16 @@ const TYPE_LABEL: Record<AlertType, string> = {
 
 /** Alle Instrumente, die die App kennt – als Auswahl beim Hinzufügen */
 function useCatalog() {
+  const { status } = useDataStatus();
   return useMemo(() => {
     const m = new Map<string, { symbol: string; label: string; group: string }>();
     for (const c of COMMODITIES) for (const p of c.priceProxies) if (!m.has(p.symbol)) m.set(p.symbol, { symbol: p.symbol, label: p.label, group: `Rohstoffpreise & Indikatoren · ${c.name}` });
     for (const i of INDICATORS) if (!m.has(i.symbol)) m.set(i.symbol, { symbol: i.symbol, label: i.label, group: `Rohstoffpreise & Indikatoren · ${COMMODITY_BY_ID[i.commodityId]?.name ?? ''}` });
     for (const c of COMPANIES) if (!m.has(c.ticker)) m.set(c.ticker, { symbol: c.ticker, label: c.name, group: 'Unternehmen' });
+    // Zusätzliche Kürzel aus shared/extraSymbols.json (von der Pipeline mit abgerufen)
+    for (const s of status?.symbols ?? []) if (!m.has(s.symbol)) m.set(s.symbol, { symbol: s.symbol, label: s.label, group: 'Weitere Kürzel (extraSymbols.json)' });
     return [...m.values()];
-  }, []);
+  }, [status]);
 }
 
 function priceUnit(q?: Quote) {
@@ -56,7 +59,7 @@ export function WatchlistPage() {
       <div className="page-head">
         <div>
           <h1>Watchlist & Preisalarme</h1>
-          <p className="sub">Eigene Auswahl an Rohstoffpreisen, Indikatoren und Aktien mit Schwellenwerten. Der Server prüft die Alarme alle 10 Minuten – auch wenn kein Browserfenster offen ist, solange er läuft. Ausgelöste Alarme erscheinen hier, als Hinweis in der Seitenleiste und auf Wunsch als Browser-Benachrichtigung.</p>
+          <p className="sub">Eigene Auswahl an Rohstoffpreisen, Indikatoren und Aktien mit Schwellenwerten. Watchlist und Alarme werden in diesem Browser gespeichert. Geprüft wird beim Öffnen der App und danach alle 5 Minuten – dabei zählen auch die Tagesschlusskurse seit der letzten Prüfung, sodass kein Überschreiten verloren geht, während die App geschlossen ist. Ausgelöste Alarme erscheinen hier, als Hinweis in der Seitenleiste und auf Wunsch als Browser-Benachrichtigung.</p>
         </div>
         <div className="row">
           {notifyState === 'default' && <button className="btn" onClick={askNotify}>🔔 Browser-Benachrichtigungen erlauben</button>}
@@ -77,7 +80,7 @@ export function WatchlistPage() {
         </div>
       )}
 
-      <Card title="Instrument hinzufügen" subtitle="Aus den Rohstoffpreisen und Unternehmen der App wählen oder ein beliebiges Yahoo-Finance-Kürzel eingeben (z. B. GC=F, RIO, 7203.T).">
+      <Card title="Instrument hinzufügen" subtitle={<>Aus den Rohstoffpreisen und Unternehmen der App wählen. Ein anderes Yahoo-Finance-Kürzel (z. B. RIO, 7203.T) erst in <code>shared/extraSymbols.json</code> eintragen – die Pipeline ruft es dann beim nächsten Lauf mit ab.</>}>
         <div className="form-row">
           <select value={pick} onChange={(e) => { setPick(e.target.value); setCustom(''); }} aria-label="Instrument auswählen" style={{ maxWidth: 420 }}>
             <option value="">– aus der App wählen –</option>
@@ -88,9 +91,13 @@ export function WatchlistPage() {
             ))}
           </select>
           <span className="small muted">oder</span>
-          <input type="text" placeholder="Kürzel, z. B. GC=F" value={custom} onChange={(e) => { setCustom(e.target.value); setPick(''); }} aria-label="Eigenes Kürzel" style={{ width: 160 }} />
+          <input type="text" placeholder="Kürzel, z. B. GC=F" value={custom} onChange={(e) => { setCustom(e.target.value); setPick(''); }} aria-label="Eigenes Kürzel" style={{ width: 160 }} list="rr-symbols" />
+          <datalist id="rr-symbols">{catalog.map((c) => <option key={c.symbol} value={c.symbol}>{c.label}</option>)}</datalist>
           <button className="btn primary" onClick={addPicked} disabled={!pick && !custom.trim()}>Hinzufügen</button>
         </div>
+        {custom.trim() && !catalog.some((c) => c.symbol === custom.trim().toUpperCase()) && (
+          <div className="xs muted mt-s">„{custom.trim().toUpperCase()}“ ist noch nicht in den Daten. Hinzufügen geht, Kurse erscheinen aber erst, wenn das Kürzel in <code>shared/extraSymbols.json</code> steht.</div>
+        )}
       </Card>
 
       {!wl.items.length && wl.loaded && (
@@ -103,7 +110,7 @@ export function WatchlistPage() {
         ))}
       </div>
 
-      <Card title="Alarm-Verlauf" subtitle={`Letzte Prüfung: ${fmtDate(wl.lastCheck, true)} · Kurse abgerufen ${fetchedAt ? new Date(fetchedAt).toLocaleTimeString('de-DE') : '–'}`}>
+      <Card title="Alarm-Verlauf" subtitle={`Letzte Prüfung: ${fmtDate(wl.lastCheck, true)} · Kursdaten vom ${fmtDate(fetchedAt, true)}`}>
         {!wl.events.length && <div className="empty">Noch keine ausgelösten Alarme.</div>}
         {wl.events.slice(0, 50).map((e) => (
           <div key={e.id} className="alert-row">

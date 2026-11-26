@@ -1,31 +1,19 @@
-import { useEffect, useState } from 'react';
 import { SOURCES } from '../data/sources';
 import { COMMODITIES } from '../data/commodities';
 import { Card } from '../components/ui';
 import { supplyRisk } from '../lib/analysis';
 import { fmtDate } from '../lib/format';
-import type { AiStatus } from '../lib/api';
+import { dataAge, useDataStatus } from '../lib/api';
 import { DRIVERS } from '../data/drivers';
 import { COMPANIES } from '../data/companies';
 
-interface Status {
-  news: { lastRefresh: string | null; total: number; withSnippet?: number; topics: Record<string, { ok: boolean; at: string; count?: number; error?: string; feeds?: Record<string, number | string> }> };
-  quotes: { cached: number; lastFetch: string | null; lastError: { symbol: string; error: string } | null; spot?: { updated: string | null; fetchedAt: string | null; error: string | null; days: number } };
-  ai?: AiStatus;
-  watchlist?: { items: number; activeAlerts: number; unseenEvents: number; lastCheck: string | null };
-  newsIntervalMin: number;
-  alertIntervalMin?: number;
-}
-
 export function SourcesPage() {
-  const [status, setStatus] = useState<Status | null>(null);
+  const { status, error } = useDataStatus();
+  const age = dataAge(status);
   const allEffects = DRIVERS.flatMap((d) => d.effects);
   const iea = allEffects.filter((e) => e.basis === 'IEA').length;
   const total = allEffects.length;
   const verified = COMPANIES.filter((c) => c.sources?.length).length;
-  useEffect(() => {
-    fetch('/api/status').then((r) => r.json()).then(setStatus).catch(() => setStatus(null));
-  }, []);
 
   return (
     <div className="stack">
@@ -56,16 +44,15 @@ export function SourcesPage() {
       </Card>
 
       <div className="grid g2">
-        <Card title="Live-Datenanbindung (Status)">
-          {!status && <div className="callout warn">API-Server nicht erreichbar.</div>}
+        <Card title="Automatische Aktualisierung (Status)">
+          {!status && <div className="callout warn">Statusdatei nicht ladbar{error ? ` (${error})` : ''}. Lokal zuerst „npm run data“ ausführen.</div>}
           {status && (
             <div className="stack small">
-              <div>Nachrichten: <strong>{status.news.total}</strong> Meldungen ({status.news.withSnippet ?? 0} mit Textauszug), letzte Aktualisierung {fmtDate(status.news.lastRefresh, true)}, Intervall {status.newsIntervalMin} Min.</div>
               <div>
-                KI-Einordnung: {status.ai?.enabled
-                  ? <><strong className="up">aktiv</strong> (Modell {status.ai.model}) – {status.ai.analyzed} eingeordnet, {status.ai.pending} ausstehend; Grundlage: {Object.entries(status.ai.basis).map(([k, v]) => `${k} ${v}`).join(', ')}{status.ai.lastError && <> · letzter Fehler: {status.ai.lastError.message}</>}</>
-                  : <><strong>aus</strong> – {status.ai?.disabledReason ?? 'kein ANTHROPIC_API_KEY gesetzt'}; Meldungen werden regelbasiert eingeordnet.</>}
+                Letzter Datenabruf: <strong>{fmtDate(status.generatedAt, true)}</strong> (vor {age.minutes} Min., Dauer {status.durationSec} s) · geplant alle {status.intervalMin} Min. über GitHub Actions – kostenlos, ohne Server und ohne API-Schlüssel.
+                {age.overdue && <div className="callout warn mt-s">Der letzte Abruf ist ungewöhnlich lange her. Im GitHub-Repository unter „Actions“ prüfen, ob der Ablauf „Daten aktualisieren“ läuft oder pausiert wurde.</div>}
               </div>
+              <div>Nachrichten: <strong>{status.news.total}</strong> Meldungen ({status.news.withSnippet} mit Textauszug), beim letzten Abruf {status.news.added} neu. Einordnung über Schlagwortregeln im Browser (keine KI, keine Kosten).</div>
               <table>
                 <thead><tr><th>Suchthema</th><th>Status</th><th className="num">Google</th><th className="num">Bing</th></tr></thead>
                 <tbody>
@@ -74,9 +61,15 @@ export function SourcesPage() {
                   ))}
                 </tbody>
               </table>
-              <div>Kurse: {status.quotes.cached} Instrumente im Cache, letzter Abruf {fmtDate(status.quotes.lastFetch, true)}{status.quotes.lastError && ` · letzter Fehler: ${status.quotes.lastError.symbol} (${status.quotes.lastError.error})`}</div>
-              {status.quotes.spot && <div>Händler-Referenzpreise: Stand {status.quotes.spot.updated ?? '–'}, eigener Verlauf aus {status.quotes.spot.days} Tag(en){status.quotes.spot.error && ` · Fehler: ${status.quotes.spot.error}`}</div>}
-              {status.watchlist && <div>Watchlist: {status.watchlist.items} Instrumente, {status.watchlist.activeAlerts} aktive Alarme, letzte Prüfung {fmtDate(status.watchlist.lastCheck, true)} (alle {status.alertIntervalMin ?? 10} Min.)</div>}
+              <div>
+                Kurse: {status.quotes.fresh} von {status.quotes.symbols} Instrumenten aktuell abgerufen
+                {status.quotes.stale > 0 && `, ${status.quotes.stale} mit letztem gültigem Stand`}
+                {status.quotes.missing > 0 && `, ${status.quotes.missing} ohne Daten`}
+                {status.quotes.errors.length > 0 && <> · Fehler: {status.quotes.errors.slice(0, 5).map((e) => `${e.symbol} (${e.error})`).join(', ')}{status.quotes.errors.length > 5 ? ' …' : ''}</>}
+              </div>
+              <div>Lange Zeiträume (5 und 10 Jahre, alle 6 Std.): {Object.entries(status.quotes.long).map(([k, v]) => `${k} ${fmtDate(v.fetchedAt, true)}`).join(' · ') || '–'}</div>
+              <div>Händler-Referenzpreise: Stand {status.spot.updated ?? '–'}, eigener Verlauf aus {status.spot.days} Tag(en){status.spot.error && ` · Fehler: ${status.spot.error}`}</div>
+              <div>Watchlist und Preisalarme liegen in diesem Browser und werden beim Öffnen der App sowie alle 5 Minuten geprüft.</div>
             </div>
           )}
         </Card>
@@ -116,7 +109,7 @@ export function SourcesPage() {
             <li><strong>Länderdaten:</strong> USGS MCS 2026 (Februar 2026) mit Werten für 2024 und Schätzungen (e) für 2025; Uran nach World Nuclear Association (2023/2024) und OECD-NEA/IAEA „Red Book“ 2026.</li>
             <li><strong>Prognosen:</strong> vollständige Projektionstabellen der IEA (Global Critical Minerals Outlook 2026, Anhang, und Data Explorer, CC BY 4.0) – Gesamtnachfrage je Szenario, Nachfrage nach Verwendung bis 2050, Angebot nach Ländern bis 2040 und Versorgungsdeckung 2035. Für Uran die Szenarien von WNA und IAEA, für Silber der World Silver Survey 2026.</li>
             <li><strong>Preise:</strong> Börsenpreise für Kupfer, Nickel (LME, SHFE), Lithiumcarbonat (GFEX), Silber (COMEX, SHFE) und Silicomangan (CZCE); CME-Futures für Kobalt, Lithiumhydroxid und Uran; Händler-Referenzpreise (USD/kg) für Neodym, Praseodym, Dysprosium, Terbium, Gallium, Germanium und Antimon. Für Graphit und Wolfram gibt es keinen frei zugänglichen Tagespreis – dort zeigt die App Leitaktien; Jahresdurchschnittspreise liefert die USGS.</li>
-            <li><strong>Nachrichten:</strong> Google- und Bing-News; mit API-Schlüssel ordnet Claude jede Meldung anhand von Überschrift, Textauszug und Artikeltext ein, sonst greifen Schlagwortregeln. Die Grundlage steht an jeder Meldung.</li>
+            <li><strong>Nachrichten:</strong> Google- und Bing-News, automatisch alle 15 Minuten abgerufen. Die Einordnung (Rohstoff, Kategorie, Preisrichtung, Sicherheit) erfolgt über nachvollziehbare Schlagwortregeln; die erkannten Begriffe stehen an jeder Meldung.</li>
             <li><strong>Unternehmen:</strong> {verified} von {COMPANIES.length} Profilen im November 2026 anhand von Geschäftsberichten, Börsenmitteilungen und Fachpresse geprüft; die Belege stehen auf jeder Unternehmensseite.</li>
             <li><strong>Exportkontrollen:</strong> Stand der chinesischen Maßnahmen vom 21.11.2026 nach den Bekanntmachungen von MOFCOM und Zollverwaltung (siehe Geopolitik). Neuere Entwicklungen zeigt der Newsfeed.</li>
             <li>Für Germanium und Gallium sind globale Förderdaten lückenhaft; Endverwendungen liegen teils nur für die USA vor – jeweils gekennzeichnet.</li>
@@ -130,7 +123,7 @@ export function SourcesPage() {
           <li><strong>Neues Unternehmen:</strong> Eintrag in <code>src/data/companies.ts</code> mit Yahoo-Ticker und Rohstoff-Exposures.</li>
           <li><strong>Neuer Einflussfaktor:</strong> Eintrag in <code>src/data/drivers.ts</code> – erscheint automatisch im Netzwerk, Szenario-Rechner und auf den Rohstoffseiten.</li>
           <li><strong>Neue Quelle:</strong> in <code>src/data/sources.ts</code> und per <code>sourceId</code> referenzieren – oder als Beleg direkt am Eintrag (<code>sources</code>).</li>
-          <li><strong>Neue Preisquelle:</strong> Symbol mit Präfix angeben – ohne Präfix Yahoo Finance, <code>EM:</code> Eastmoney-Terminkontrakt, <code>SMI:</code> Händler-Referenzpreis (siehe <code>server/quotes.mjs</code>).</li>
+          <li><strong>Neue Preisquelle:</strong> Symbol mit Präfix angeben – ohne Präfix Yahoo Finance, <code>EM:</code> Eastmoney-Terminkontrakt, <code>SMI:</code> Händler-Referenzpreis (siehe <code>pipeline/quotes.mjs</code>); weitere Kürzel für die Watchlist in <code>shared/extraSymbols.json</code>.</li>
         </ul>
       </Card>
     </div>

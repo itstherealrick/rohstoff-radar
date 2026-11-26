@@ -2,19 +2,14 @@
 // Quelle: öffentliche Preistabelle von Strategic Metals Invest (Referenzpreise für Privatanleger,
 // USD/kg, täglich aktualisiert). Wichtig: Das sind Händlerpreise inklusive Aufschlag – keine
 // Großhandels- oder Börsenpreise. Für diese Metalle existiert kein Börsenhandel.
-// Die Seite liefert nur den aktuellen Wert; der Server speichert jeden neuen Stand und baut so
-// nach und nach einen eigenen Verlauf auf (server/.cache/spot.json).
+// Die Seite liefert nur den aktuellen Wert; die Pipeline speichert jeden neuen Stand und baut so
+// nach und nach einen eigenen Verlauf auf (DATA_DIR/spot.json).
 
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { UA, readJson, writeJson } from './paths.mjs';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const CACHE_DIR = path.resolve(__dirname, '.cache');
-const CACHE_FILE = path.join(CACHE_DIR, 'spot.json');
+const FILE = 'spot.json';
 const URL_PRICES = 'https://strategicmetalsinvest.com/current-strategic-metals-prices/';
-const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) RohstoffRadar/0.2';
-const REFRESH_MS = 6 * 3_600_000;
+const REFRESH_MS = 3 * 3_600_000;
 
 const LABELS = {
   dysprosium: 'Dysprosium', neodymium: 'Neodym', praseodymium: 'Praseodym', terbium: 'Terbium',
@@ -23,10 +18,7 @@ const LABELS = {
 };
 
 /** history: { "YYYY-MM-DD": { metal: price } }, ytd: { metal: pct }, fetchedAt, updated */
-let store = { history: {}, ytd: {}, fetchedAt: null, updated: null, error: null };
-try {
-  store = { ...store, ...JSON.parse(fs.readFileSync(CACHE_FILE, 'utf8')) };
-} catch { /* noch kein Cache */ }
+const store = { history: {}, ytd: {}, fetchedAt: null, updated: null, error: null, ...readJson(FILE, {}) };
 
 let refreshing = null;
 
@@ -66,10 +58,7 @@ async function refresh() {
       store.error = String(err?.message || err);
     }
     store.fetchedAt = new Date().toISOString();
-    try {
-      fs.mkdirSync(CACHE_DIR, { recursive: true });
-      fs.writeFileSync(CACHE_FILE, JSON.stringify(store));
-    } catch (e) { console.error('[spot] Cache konnte nicht gespeichert werden', e); }
+    writeJson(FILE, store);
   })().finally(() => { refreshing = null; });
   return refreshing;
 }

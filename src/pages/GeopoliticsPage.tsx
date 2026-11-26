@@ -10,7 +10,9 @@ import { productionShares } from '../lib/analysis';
 import { CHINA_CONTROLS_STATUS } from '../data/chinaStatus';
 import { Collapsible } from '../components/ui';
 import { axisStyle, baseChart, useTokens } from '../lib/theme';
-import { fmtEventDate, fmtPct } from '../lib/format';
+import { fmtEventDate, fmtPct, timeAgo } from '../lib/format';
+import { useNews } from '../lib/api';
+import { analyzeNews } from '../lib/impact';
 
 export function GeopoliticsPage() {
   const t = useTokens();
@@ -63,6 +65,7 @@ export function GeopoliticsPage() {
       </div>
 
       <Card title="Stand der chinesischen Exportkontrollen" subtitle={`Recherchiert am ${fmtDateDe(CHINA_CONTROLS_STATUS.asOf)} anhand der Bekanntmachungen von Handelsministerium (MOFCOM) und Zollverwaltung sowie Fachpresse`}>
+        <ExportNewsSince asOf={CHINA_CONTROLS_STATUS.asOf} />
         <p className="secondary">{CHINA_CONTROLS_STATUS.summary}</p>
         <div className="mt-s">
           <Collapsible title={`Maßnahmen im Einzelnen (${CHINA_CONTROLS_STATUS.details.length})`}>
@@ -159,4 +162,31 @@ function hostOf(u: string) {
 function fmtDateDe(iso: string) {
   const [y, m, d] = iso.split('-');
   return d ? `${d}.${m}.${y}` : iso;
+}
+
+/** Neue Meldungen zu Exportkontrollen seit dem Recherchestand – zeigt, ob der kuratierte Stand nachgetragen werden sollte. */
+function ExportNewsSince({ asOf }: { asOf: string }) {
+  const news = useNews();
+  const since = new Date(`${asOf}T00:00:00Z`).getTime();
+  const items = useMemo(() => news.items
+    .filter((it) => new Date(it.published).getTime() >= since)
+    .filter((it) => { const a = analyzeNews(it); return a.category === 'Exportkontrolle' && a.confidence !== 'niedrig'; })
+    .sort((a, b) => new Date(b.published).getTime() - new Date(a.published).getTime()), [news.items, since]);
+  const ageDays = Math.floor((Date.now() - since) / 86_400_000);
+  if (!items.length && ageDays < 30) return null;
+  return (
+    <div className="callout warn" style={{ marginBottom: 10 }}>
+      {items.length > 0
+        ? <><strong>{items.length} neue Meldung{items.length === 1 ? '' : 'en'} zu Exportkontrollen</strong> seit dem Recherchestand ({fmtDateDe(asOf)}). Der Stand unten ist kuratiert und wird nicht automatisch aktualisiert – bitte mit den Meldungen abgleichen:</>
+        : <>Der Recherchestand ist {ageDays} Tage alt. Er wird nicht automatisch aktualisiert; neue Entwicklungen zeigt der Newsfeed.</>}
+      {items.length > 0 && (
+        <ul className="small" style={{ margin: '6px 0 0', paddingLeft: 18 }}>
+          {items.slice(0, 4).map((it) => (
+            <li key={it.id}><a href={it.url || it.link} target="_blank" rel="noreferrer">{it.title}</a> <span className="muted">· {it.source ?? ''} · {timeAgo(it.published)}</span></li>
+          ))}
+          {items.length > 4 && <li><Link to="/news">alle im Newsfeed (Kategorie Exportkontrolle) …</Link></li>}
+        </ul>
+      )}
+    </div>
+  );
 }

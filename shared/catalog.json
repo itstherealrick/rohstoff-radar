@@ -1,0 +1,1585 @@
+{
+ "commodities": [
+  {
+   "id": "copper",
+   "name": "Kupfer",
+   "symbol": "Cu",
+   "group": "Basismetall",
+   "keywords": [
+    "copper",
+    "kupfer",
+    "comex",
+    "grasberg",
+    "escondida",
+    "kamoa",
+    "codelco",
+    "smelter",
+    "cathode"
+   ]
+  },
+  {
+   "id": "lithium",
+   "name": "Lithium",
+   "symbol": "Li",
+   "group": "Batteriemetall",
+   "keywords": [
+    "lithium",
+    "spodumene",
+    "spodumen",
+    "lepidolite",
+    "brine",
+    "lithiumcarbonat",
+    "lithium carbonate",
+    "hydroxide",
+    "albemarle",
+    "sqm",
+    "pilbara",
+    "ganfeng",
+    "tianqi"
+   ]
+  },
+  {
+   "id": "nickel",
+   "name": "Nickel",
+   "symbol": "Ni",
+   "group": "Batteriemetall",
+   "keywords": [
+    "nickel",
+    "nmc",
+    "stainless",
+    "edelstahl",
+    "laterite",
+    "hpal",
+    "ferronickel",
+    "matte"
+   ]
+  },
+  {
+   "id": "cobalt",
+   "name": "Kobalt",
+   "symbol": "Co",
+   "group": "Batteriemetall",
+   "keywords": [
+    "cobalt",
+    "kobalt",
+    "congo",
+    "kongo",
+    "drc",
+    "katanga",
+    "superalloy"
+   ]
+  },
+  {
+   "id": "graphite",
+   "name": "Graphit",
+   "symbol": "C",
+   "group": "Batteriemetall",
+   "keywords": [
+    "graphite",
+    "graphit",
+    "anode",
+    "anoden",
+    "spherical graphite",
+    "syrah",
+    "novonix"
+   ]
+  },
+  {
+   "id": "manganese",
+   "name": "Mangan",
+   "symbol": "Mn",
+   "group": "Basismetall",
+   "keywords": [
+    "manganese",
+    "mangan",
+    "ferromanganese",
+    "silicomanganese",
+    "manganese sulphate",
+    "manganese sulfate",
+    "south32",
+    "eramet",
+    "comilog",
+    "groote eylandt",
+    "gemco"
+   ]
+  },
+  {
+   "id": "rare-earths",
+   "name": "Seltene Erden",
+   "symbol": "SE (NdPr, Dy, Tb)",
+   "group": "Magnet-/Seltene Erden",
+   "keywords": [
+    "rare earth",
+    "rare-earth",
+    "seltene erden",
+    "seltenen erden",
+    "ndpr",
+    "neodym",
+    "neodymium",
+    "praseodym",
+    "dysprosium",
+    "terbium",
+    "samarium",
+    "magnet",
+    "lynas",
+    "mp materials",
+    "mountain pass",
+    "yttrium"
+   ]
+  },
+  {
+   "id": "gallium",
+   "name": "Gallium",
+   "symbol": "Ga",
+   "group": "Strategisches Nebenmetall",
+   "keywords": [
+    "gallium",
+    "gallium nitride",
+    "gaas",
+    "galliumnitrid"
+   ]
+  },
+  {
+   "id": "germanium",
+   "name": "Germanium",
+   "symbol": "Ge",
+   "group": "Strategisches Nebenmetall",
+   "keywords": [
+    "germanium"
+   ]
+  },
+  {
+   "id": "antimony",
+   "name": "Antimon",
+   "symbol": "Sb",
+   "group": "Strategisches Nebenmetall",
+   "keywords": [
+    "antimony",
+    "antimon",
+    "stibnite",
+    "perpetua"
+   ]
+  },
+  {
+   "id": "tungsten",
+   "name": "Wolfram",
+   "symbol": "W",
+   "group": "Strategisches Nebenmetall",
+   "keywords": [
+    "tungsten",
+    "wolfram",
+    "ammonium paratungstate",
+    "almonty",
+    "sangdong"
+   ]
+  },
+  {
+   "id": "silver",
+   "name": "Silber",
+   "symbol": "Ag",
+   "group": "Edelmetall",
+   "keywords": [
+    "silver",
+    "silber",
+    "fresnillo",
+    "hecla",
+    "pan american silver",
+    "first majestic",
+    "silver institute"
+   ]
+  },
+  {
+   "id": "uranium",
+   "name": "Uran",
+   "symbol": "U",
+   "group": "Energierohstoff",
+   "keywords": [
+    "uranium",
+    "uran ",
+    "uranpreis",
+    "uranbergbau",
+    "urananreicherung",
+    "u3o8",
+    "yellowcake",
+    "kazatomprom",
+    "cameco",
+    "enriched uranium",
+    "haleu",
+    "centrus",
+    "nexgen",
+    "paladin",
+    "sprott physical uranium"
+   ]
+  }
+ ],
+ "companies": [
+  {
+   "id": "fcx",
+   "name": "Freeport-McMoRan",
+   "ticker": "FCX",
+   "aliases": [
+    "freeport",
+    "grasberg"
+   ],
+   "exposures": [
+    {
+     "commodityId": "copper",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "scco",
+   "name": "Southern Copper",
+   "ticker": "SCCO",
+   "aliases": [
+    "southern copper"
+   ],
+   "exposures": [
+    {
+     "commodityId": "copper",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "bhp",
+   "name": "BHP Group",
+   "ticker": "BHP",
+   "aliases": [
+    "bhp",
+    "escondida"
+   ],
+   "exposures": [
+    {
+     "commodityId": "copper",
+     "side": "Angebot"
+    },
+    {
+     "commodityId": "nickel",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "rio",
+   "name": "Rio Tinto",
+   "ticker": "RIO",
+   "aliases": [
+    "rio tinto",
+    "oyu tolgoi"
+   ],
+   "exposures": [
+    {
+     "commodityId": "copper",
+     "side": "Angebot"
+    },
+    {
+     "commodityId": "lithium",
+     "side": "Angebot"
+    },
+    {
+     "commodityId": "gallium",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "glen",
+   "name": "Glencore",
+   "ticker": "GLEN.L",
+   "aliases": [
+    "glencore"
+   ],
+   "exposures": [
+    {
+     "commodityId": "copper",
+     "side": "Angebot"
+    },
+    {
+     "commodityId": "cobalt",
+     "side": "Angebot"
+    },
+    {
+     "commodityId": "nickel",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "anto",
+   "name": "Antofagasta",
+   "ticker": "ANTO.L",
+   "aliases": [
+    "antofagasta"
+   ],
+   "exposures": [
+    {
+     "commodityId": "copper",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "ivn",
+   "name": "Ivanhoe Mines",
+   "ticker": "IVN.TO",
+   "aliases": [
+    "ivanhoe",
+    "kamoa"
+   ],
+   "exposures": [
+    {
+     "commodityId": "copper",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "zijin",
+   "name": "Zijin Mining",
+   "ticker": "2899.HK",
+   "aliases": [
+    "zijin"
+   ],
+   "exposures": [
+    {
+     "commodityId": "copper",
+     "side": "Angebot"
+    },
+    {
+     "commodityId": "lithium",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "teck",
+   "name": "Teck Resources",
+   "ticker": "TECK",
+   "aliases": [
+    "teck"
+   ],
+   "exposures": [
+    {
+     "commodityId": "copper",
+     "side": "Angebot"
+    },
+    {
+     "commodityId": "germanium",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "aurubis",
+   "name": "Aurubis",
+   "ticker": "NDA.DE",
+   "aliases": [
+    "aurubis"
+   ],
+   "exposures": [
+    {
+     "commodityId": "copper",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "prysmian",
+   "name": "Prysmian",
+   "ticker": "PRY.MI",
+   "aliases": [
+    "prysmian"
+   ],
+   "exposures": [
+    {
+     "commodityId": "copper",
+     "side": "Nachfrage"
+    },
+    {
+     "commodityId": "germanium",
+     "side": "Nachfrage"
+    }
+   ]
+  },
+  {
+   "id": "alb",
+   "name": "Albemarle",
+   "ticker": "ALB",
+   "aliases": [
+    "albemarle"
+   ],
+   "exposures": [
+    {
+     "commodityId": "lithium",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "sqm",
+   "name": "SQM",
+   "ticker": "SQM",
+   "aliases": [
+    "sqm",
+    "sociedad química"
+   ],
+   "exposures": [
+    {
+     "commodityId": "lithium",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "pls",
+   "name": "PLS Group (Pilbara Minerals)",
+   "ticker": "PLS.AX",
+   "aliases": [
+    "pilbara",
+    "pls group"
+   ],
+   "exposures": [
+    {
+     "commodityId": "lithium",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "min",
+   "name": "Mineral Resources",
+   "ticker": "MIN.AX",
+   "aliases": [
+    "mineral resources"
+   ],
+   "exposures": [
+    {
+     "commodityId": "lithium",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "ganfeng",
+   "name": "Ganfeng Lithium",
+   "ticker": "002460.SZ",
+   "aliases": [
+    "ganfeng"
+   ],
+   "exposures": [
+    {
+     "commodityId": "lithium",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "tianqi",
+   "name": "Tianqi Lithium",
+   "ticker": "002466.SZ",
+   "aliases": [
+    "tianqi"
+   ],
+   "exposures": [
+    {
+     "commodityId": "lithium",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "lac",
+   "name": "Lithium Americas",
+   "ticker": "LAC",
+   "aliases": [
+    "lithium americas",
+    "thacker pass"
+   ],
+   "exposures": [
+    {
+     "commodityId": "lithium",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "vulcan",
+   "name": "Vulcan Energy",
+   "ticker": "VUL.AX",
+   "aliases": [
+    "vulcan energy"
+   ],
+   "exposures": [
+    {
+     "commodityId": "lithium",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "vale",
+   "name": "Vale",
+   "ticker": "VALE",
+   "aliases": [
+    "vale"
+   ],
+   "exposures": [
+    {
+     "commodityId": "nickel",
+     "side": "Angebot"
+    },
+    {
+     "commodityId": "copper",
+     "side": "Angebot"
+    },
+    {
+     "commodityId": "cobalt",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "nic",
+   "name": "Nickel Industries",
+   "ticker": "NIC.AX",
+   "aliases": [
+    "nickel industries"
+   ],
+   "exposures": [
+    {
+     "commodityId": "nickel",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "cmoc",
+   "name": "CMOC Group",
+   "ticker": "603993.SS",
+   "aliases": [
+    "cmoc",
+    "china molybdenum"
+   ],
+   "exposures": [
+    {
+     "commodityId": "cobalt",
+     "side": "Angebot"
+    },
+    {
+     "commodityId": "copper",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "huayou",
+   "name": "Zhejiang Huayou Cobalt",
+   "ticker": "603799.SS",
+   "aliases": [
+    "huayou"
+   ],
+   "exposures": [
+    {
+     "commodityId": "cobalt",
+     "side": "Angebot"
+    },
+    {
+     "commodityId": "nickel",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "umicore",
+   "name": "Umicore",
+   "ticker": "UMI.BR",
+   "aliases": [
+    "umicore"
+   ],
+   "exposures": [
+    {
+     "commodityId": "cobalt",
+     "side": "Nachfrage"
+    },
+    {
+     "commodityId": "nickel",
+     "side": "Nachfrage"
+    },
+    {
+     "commodityId": "germanium",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "catl",
+   "name": "CATL",
+   "ticker": "300750.SZ",
+   "aliases": [
+    "catl",
+    "contemporary amperex"
+   ],
+   "exposures": [
+    {
+     "commodityId": "lithium",
+     "side": "Nachfrage"
+    },
+    {
+     "commodityId": "graphite",
+     "side": "Nachfrage"
+    },
+    {
+     "commodityId": "nickel",
+     "side": "Nachfrage"
+    },
+    {
+     "commodityId": "cobalt",
+     "side": "Nachfrage"
+    }
+   ]
+  },
+  {
+   "id": "byd",
+   "name": "BYD",
+   "ticker": "1211.HK",
+   "aliases": [
+    "byd"
+   ],
+   "exposures": [
+    {
+     "commodityId": "lithium",
+     "side": "Nachfrage"
+    },
+    {
+     "commodityId": "rare-earths",
+     "side": "Nachfrage"
+    },
+    {
+     "commodityId": "copper",
+     "side": "Nachfrage"
+    }
+   ]
+  },
+  {
+   "id": "lges",
+   "name": "LG Energy Solution",
+   "ticker": "373220.KS",
+   "aliases": [
+    "lg energy"
+   ],
+   "exposures": [
+    {
+     "commodityId": "lithium",
+     "side": "Nachfrage"
+    },
+    {
+     "commodityId": "nickel",
+     "side": "Nachfrage"
+    },
+    {
+     "commodityId": "cobalt",
+     "side": "Nachfrage"
+    },
+    {
+     "commodityId": "graphite",
+     "side": "Nachfrage"
+    }
+   ]
+  },
+  {
+   "id": "panasonic",
+   "name": "Panasonic Holdings",
+   "ticker": "6752.T",
+   "aliases": [
+    "panasonic"
+   ],
+   "exposures": [
+    {
+     "commodityId": "nickel",
+     "side": "Nachfrage"
+    },
+    {
+     "commodityId": "lithium",
+     "side": "Nachfrage"
+    },
+    {
+     "commodityId": "cobalt",
+     "side": "Nachfrage"
+    }
+   ]
+  },
+  {
+   "id": "tsla",
+   "name": "Tesla",
+   "ticker": "TSLA",
+   "aliases": [
+    "tesla"
+   ],
+   "exposures": [
+    {
+     "commodityId": "lithium",
+     "side": "Nachfrage"
+    },
+    {
+     "commodityId": "rare-earths",
+     "side": "Nachfrage"
+    },
+    {
+     "commodityId": "nickel",
+     "side": "Nachfrage"
+    },
+    {
+     "commodityId": "copper",
+     "side": "Nachfrage"
+    }
+   ]
+  },
+  {
+   "id": "nio",
+   "name": "NIO",
+   "ticker": "NIO",
+   "aliases": [
+    "nio"
+   ],
+   "exposures": [
+    {
+     "commodityId": "lithium",
+     "side": "Nachfrage"
+    },
+    {
+     "commodityId": "nickel",
+     "side": "Nachfrage"
+    }
+   ]
+  },
+  {
+   "id": "vw",
+   "name": "Volkswagen",
+   "ticker": "VOW3.DE",
+   "aliases": [
+    "volkswagen",
+    "powerco"
+   ],
+   "exposures": [
+    {
+     "commodityId": "lithium",
+     "side": "Nachfrage"
+    },
+    {
+     "commodityId": "rare-earths",
+     "side": "Nachfrage"
+    },
+    {
+     "commodityId": "copper",
+     "side": "Nachfrage"
+    }
+   ]
+  },
+  {
+   "id": "bmw",
+   "name": "BMW",
+   "ticker": "BMW.DE",
+   "aliases": [
+    "bmw"
+   ],
+   "exposures": [
+    {
+     "commodityId": "lithium",
+     "side": "Nachfrage"
+    },
+    {
+     "commodityId": "nickel",
+     "side": "Nachfrage"
+    },
+    {
+     "commodityId": "rare-earths",
+     "side": "Nachfrage"
+    }
+   ]
+  },
+  {
+   "id": "mbg",
+   "name": "Mercedes-Benz Group",
+   "ticker": "MBG.DE",
+   "aliases": [
+    "mercedes"
+   ],
+   "exposures": [
+    {
+     "commodityId": "lithium",
+     "side": "Nachfrage"
+    },
+    {
+     "commodityId": "rare-earths",
+     "side": "Nachfrage"
+    }
+   ]
+  },
+  {
+   "id": "mp",
+   "name": "MP Materials",
+   "ticker": "MP",
+   "aliases": [
+    "mp materials",
+    "mountain pass"
+   ],
+   "exposures": [
+    {
+     "commodityId": "rare-earths",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "lynas",
+   "name": "Lynas Rare Earths",
+   "ticker": "LYC.AX",
+   "aliases": [
+    "lynas"
+   ],
+   "exposures": [
+    {
+     "commodityId": "rare-earths",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "iluka",
+   "name": "Iluka Resources",
+   "ticker": "ILU.AX",
+   "aliases": [
+    "iluka"
+   ],
+   "exposures": [
+    {
+     "commodityId": "rare-earths",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "cnre",
+   "name": "China Northern Rare Earth",
+   "ticker": "600111.SS",
+   "aliases": [
+    "northern rare earth"
+   ],
+   "exposures": [
+    {
+     "commodityId": "rare-earths",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "neo",
+   "name": "Neo Performance Materials",
+   "ticker": "NEO.TO",
+   "aliases": [
+    "neo performance"
+   ],
+   "exposures": [
+    {
+     "commodityId": "rare-earths",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "usar",
+   "name": "USA Rare Earth",
+   "ticker": "USAR",
+   "aliases": [
+    "usa rare earth",
+    "serra verde"
+   ],
+   "exposures": [
+    {
+     "commodityId": "rare-earths",
+     "side": "Angebot"
+    },
+    {
+     "commodityId": "gallium",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "arafura",
+   "name": "Arafura Rare Earths",
+   "ticker": "ARU.AX",
+   "aliases": [
+    "arafura"
+   ],
+   "exposures": [
+    {
+     "commodityId": "rare-earths",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "uuuu",
+   "name": "Energy Fuels",
+   "ticker": "UUUU",
+   "aliases": [
+    "energy fuels"
+   ],
+   "exposures": [
+    {
+     "commodityId": "rare-earths",
+     "side": "Angebot"
+    },
+    {
+     "commodityId": "uranium",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "shinetsu",
+   "name": "Shin-Etsu Chemical",
+   "ticker": "4063.T",
+   "aliases": [
+    "shin-etsu"
+   ],
+   "exposures": [
+    {
+     "commodityId": "rare-earths",
+     "side": "Nachfrage"
+    }
+   ]
+  },
+  {
+   "id": "syrah",
+   "name": "Syrah Resources",
+   "ticker": "SYR.AX",
+   "aliases": [
+    "syrah",
+    "balama"
+   ],
+   "exposures": [
+    {
+     "commodityId": "graphite",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "novonix",
+   "name": "NOVONIX",
+   "ticker": "NVX.AX",
+   "aliases": [
+    "novonix"
+   ],
+   "exposures": [
+    {
+     "commodityId": "graphite",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "graphiteone",
+   "name": "Graphite One",
+   "ticker": "GPH.V",
+   "aliases": [
+    "graphite one",
+    "graphite creek"
+   ],
+   "exposures": [
+    {
+     "commodityId": "graphite",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "koreazinc",
+   "name": "Korea Zinc",
+   "ticker": "010130.KS",
+   "aliases": [
+    "korea zinc"
+   ],
+   "exposures": [
+    {
+     "commodityId": "germanium",
+     "side": "Angebot"
+    },
+    {
+     "commodityId": "antimony",
+     "side": "Angebot"
+    },
+    {
+     "commodityId": "gallium",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "ppta",
+   "name": "Perpetua Resources",
+   "ticker": "PPTA",
+   "aliases": [
+    "perpetua",
+    "stibnite"
+   ],
+   "exposures": [
+    {
+     "commodityId": "antimony",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "uamy",
+   "name": "United States Antimony",
+   "ticker": "UAMY",
+   "aliases": [
+    "united states antimony"
+   ],
+   "exposures": [
+    {
+     "commodityId": "antimony",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "almonty",
+   "name": "Almonty Industries",
+   "ticker": "ALM",
+   "aliases": [
+    "almonty",
+    "sangdong"
+   ],
+   "exposures": [
+    {
+     "commodityId": "tungsten",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "sandvik",
+   "name": "Sandvik",
+   "ticker": "SAND.ST",
+   "aliases": [
+    "sandvik"
+   ],
+   "exposures": [
+    {
+     "commodityId": "tungsten",
+     "side": "Nachfrage"
+    },
+    {
+     "commodityId": "tungsten",
+     "side": "Angebot"
+    },
+    {
+     "commodityId": "cobalt",
+     "side": "Nachfrage"
+    }
+   ]
+  },
+  {
+   "id": "infineon",
+   "name": "Infineon Technologies",
+   "ticker": "IFX.DE",
+   "aliases": [
+    "infineon"
+   ],
+   "exposures": [
+    {
+     "commodityId": "gallium",
+     "side": "Nachfrage"
+    }
+   ]
+  },
+  {
+   "id": "rhm",
+   "name": "Rheinmetall",
+   "ticker": "RHM.DE",
+   "aliases": [
+    "rheinmetall"
+   ],
+   "exposures": [
+    {
+     "commodityId": "tungsten",
+     "side": "Nachfrage"
+    }
+   ]
+  },
+  {
+   "id": "hensoldt",
+   "name": "Hensoldt",
+   "ticker": "HAG.DE",
+   "aliases": [
+    "hensoldt"
+   ],
+   "exposures": [
+    {
+     "commodityId": "gallium",
+     "side": "Nachfrage"
+    },
+    {
+     "commodityId": "germanium",
+     "side": "Nachfrage"
+    },
+    {
+     "commodityId": "rare-earths",
+     "side": "Nachfrage"
+    }
+   ]
+  },
+  {
+   "id": "lmt",
+   "name": "Lockheed Martin",
+   "ticker": "LMT",
+   "aliases": [
+    "lockheed"
+   ],
+   "exposures": [
+    {
+     "commodityId": "rare-earths",
+     "side": "Nachfrage"
+    },
+    {
+     "commodityId": "gallium",
+     "side": "Nachfrage"
+    },
+    {
+     "commodityId": "germanium",
+     "side": "Nachfrage"
+    }
+   ]
+  },
+  {
+   "id": "rtx",
+   "name": "RTX",
+   "ticker": "RTX",
+   "aliases": [
+    "raytheon",
+    "rtx",
+    "pratt & whitney"
+   ],
+   "exposures": [
+    {
+     "commodityId": "cobalt",
+     "side": "Nachfrage"
+    },
+    {
+     "commodityId": "gallium",
+     "side": "Nachfrage"
+    },
+    {
+     "commodityId": "rare-earths",
+     "side": "Nachfrage"
+    }
+   ]
+  },
+  {
+   "id": "enr",
+   "name": "Siemens Energy",
+   "ticker": "ENR.DE",
+   "aliases": [
+    "siemens energy",
+    "siemens gamesa"
+   ],
+   "exposures": [
+    {
+     "commodityId": "copper",
+     "side": "Nachfrage"
+    },
+    {
+     "commodityId": "rare-earths",
+     "side": "Nachfrage"
+    }
+   ]
+  },
+  {
+   "id": "vestas",
+   "name": "Vestas Wind Systems",
+   "ticker": "VWS.CO",
+   "aliases": [
+    "vestas"
+   ],
+   "exposures": [
+    {
+     "commodityId": "rare-earths",
+     "side": "Nachfrage"
+    },
+    {
+     "commodityId": "copper",
+     "side": "Nachfrage"
+    }
+   ]
+  },
+  {
+   "id": "fresnillo",
+   "name": "Fresnillo",
+   "ticker": "FRES.L",
+   "aliases": [
+    "fresnillo"
+   ],
+   "exposures": [
+    {
+     "commodityId": "silver",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "kghm",
+   "name": "KGHM Polska Miedź",
+   "ticker": "KGH.WA",
+   "aliases": [
+    "kghm"
+   ],
+   "exposures": [
+    {
+     "commodityId": "silver",
+     "side": "Angebot"
+    },
+    {
+     "commodityId": "copper",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "panamericansilver",
+   "name": "Pan American Silver",
+   "ticker": "PAAS",
+   "aliases": [
+    "pan american silver"
+   ],
+   "exposures": [
+    {
+     "commodityId": "silver",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "coeur",
+   "name": "Coeur Mining",
+   "ticker": "CDE",
+   "aliases": [
+    "coeur mining"
+   ],
+   "exposures": [
+    {
+     "commodityId": "silver",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "hecla",
+   "name": "Hecla Mining",
+   "ticker": "HL",
+   "aliases": [
+    "hecla"
+   ],
+   "exposures": [
+    {
+     "commodityId": "silver",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "firstmajestic",
+   "name": "First Majestic Silver",
+   "ticker": "AG",
+   "aliases": [
+    "first majestic"
+   ],
+   "exposures": [
+    {
+     "commodityId": "silver",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "wheaton",
+   "name": "Wheaton Precious Metals",
+   "ticker": "WPM",
+   "aliases": [
+    "wheaton precious"
+   ],
+   "exposures": [
+    {
+     "commodityId": "silver",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "longi",
+   "name": "LONGi Green Energy Technology",
+   "ticker": "601012.SS",
+   "aliases": [
+    "longi"
+   ],
+   "exposures": [
+    {
+     "commodityId": "silver",
+     "side": "Nachfrage"
+    },
+    {
+     "commodityId": "copper",
+     "side": "Nachfrage"
+    }
+   ]
+  },
+  {
+   "id": "south32",
+   "name": "South32",
+   "ticker": "S32.AX",
+   "aliases": [
+    "south32",
+    "groote eylandt",
+    "gemco"
+   ],
+   "exposures": [
+    {
+     "commodityId": "manganese",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "eramet",
+   "name": "Eramet",
+   "ticker": "ERA.PA",
+   "aliases": [
+    "eramet",
+    "comilog"
+   ],
+   "exposures": [
+    {
+     "commodityId": "manganese",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "jupitermines",
+   "name": "Jupiter Mines",
+   "ticker": "JMS.AX",
+   "aliases": [
+    "jupiter mines",
+    "tshipi"
+   ],
+   "exposures": [
+    {
+     "commodityId": "manganese",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "element25",
+   "name": "Element 25",
+   "ticker": "E25.AX",
+   "aliases": [
+    "element 25"
+   ],
+   "exposures": [
+    {
+     "commodityId": "manganese",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "arm",
+   "name": "African Rainbow Minerals",
+   "ticker": "ARI.JO",
+   "aliases": [
+    "african rainbow minerals",
+    "assmang"
+   ],
+   "exposures": [
+    {
+     "commodityId": "manganese",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "cameco",
+   "name": "Cameco",
+   "ticker": "CCJ",
+   "aliases": [
+    "cameco"
+   ],
+   "exposures": [
+    {
+     "commodityId": "uranium",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "kazatomprom",
+   "name": "NAC Kazatomprom",
+   "ticker": "KAP.IL",
+   "aliases": [
+    "kazatomprom"
+   ],
+   "exposures": [
+    {
+     "commodityId": "uranium",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "nexgen",
+   "name": "NexGen Energy",
+   "ticker": "NXE",
+   "aliases": [
+    "nexgen"
+   ],
+   "exposures": [
+    {
+     "commodityId": "uranium",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "paladin",
+   "name": "Paladin Energy",
+   "ticker": "PDN.AX",
+   "aliases": [
+    "paladin energy"
+   ],
+   "exposures": [
+    {
+     "commodityId": "uranium",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "uec",
+   "name": "Uranium Energy",
+   "ticker": "UEC",
+   "aliases": [
+    "uranium energy"
+   ],
+   "exposures": [
+    {
+     "commodityId": "uranium",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "centrus",
+   "name": "Centrus Energy",
+   "ticker": "LEU",
+   "aliases": [
+    "centrus"
+   ],
+   "exposures": [
+    {
+     "commodityId": "uranium",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "denison",
+   "name": "Denison Mines",
+   "ticker": "DNN",
+   "aliases": [
+    "denison"
+   ],
+   "exposures": [
+    {
+     "commodityId": "uranium",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "boss",
+   "name": "Boss Energy",
+   "ticker": "BOE.AX",
+   "aliases": [
+    "boss energy"
+   ],
+   "exposures": [
+    {
+     "commodityId": "uranium",
+     "side": "Angebot"
+    }
+   ]
+  },
+  {
+   "id": "ceg",
+   "name": "Constellation Energy",
+   "ticker": "CEG",
+   "aliases": [
+    "constellation energy"
+   ],
+   "exposures": [
+    {
+     "commodityId": "uranium",
+     "side": "Nachfrage"
+    }
+   ]
+  }
+ ],
+ "industries": [
+  {
+   "id": "ev",
+   "name": "Elektromobilität"
+  },
+  {
+   "id": "storage",
+   "name": "Batteriespeicher (BESS)"
+  },
+  {
+   "id": "grid",
+   "name": "Stromnetze & Rechenzentren"
+  },
+  {
+   "id": "wind",
+   "name": "Windkraft"
+  },
+  {
+   "id": "solar",
+   "name": "Photovoltaik"
+  },
+  {
+   "id": "defense",
+   "name": "Rüstung, Luft- & Raumfahrt"
+  },
+  {
+   "id": "semis",
+   "name": "Halbleiter & Elektronik"
+  },
+  {
+   "id": "industry",
+   "name": "Bau, Stahl & Maschinenbau"
+  },
+  {
+   "id": "nuclear",
+   "name": "Kernenergie"
+  },
+  {
+   "id": "robotics",
+   "name": "Robotik & Automation"
+  }
+ ]
+}

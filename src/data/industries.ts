@@ -1,0 +1,153 @@
+import type { Industry } from './types';
+
+// Nachfrage-Intensität: 3 = Schlüsselrohstoff / großer Nachfrageanteil, 2 = relevant, 1 = Nischenbedarf.
+// Die Intensität ist eine qualitative Einordnung (siehe Methodik) auf Basis der USGS-Endverwendungen und IEA-Analysen.
+export const INDUSTRIES: Industry[] = [
+  {
+    id: 'ev',
+    name: 'Elektromobilität',
+    icon: '🚗',
+    description: 'Batterieelektrische und Plug-in-Fahrzeuge. Größter Wachstumstreiber für Batteriemetalle; Traktionsmotoren nutzen überwiegend NdFeB-Permanentmagnete, Bordnetz und Motor viel Kupfer.',
+    demand: [
+      { commodityId: 'lithium', intensity: 3, mechanism: 'Kathode jeder Li-Ionen-Zelle (LFP und NMC)' },
+      { commodityId: 'graphite', intensity: 3, mechanism: 'Anodenmaterial – mengenmäßig größtes Batteriematerial' },
+      { commodityId: 'nickel', intensity: 2, mechanism: 'NMC/NCA-Kathoden für hohe Reichweiten' },
+      { commodityId: 'cobalt', intensity: 2, mechanism: 'Stabilisator in NMC-Kathoden; sinkender Anteil durch LFP' },
+      { commodityId: 'rare-earths', intensity: 3, mechanism: 'NdFeB-Magnete in Traktionsmotoren, Dy/Tb für Hitzebeständigkeit' },
+      { commodityId: 'copper', intensity: 2, mechanism: 'Motorwicklungen, Kabelbaum, Batterie-Stromableiter, Ladeinfrastruktur' },
+      { commodityId: 'gallium', intensity: 1, mechanism: 'GaN-Leistungselektronik in Ladegeräten/Invertern (aufkommend)' },
+      { commodityId: 'manganese', intensity: 2, mechanism: 'Mangan in NMC- und LMFP-Kathoden; laut IEA größter Wachstumstreiber der Mangannachfrage' },
+      { commodityId: 'silver', intensity: 1, mechanism: 'Kontakte, Elektronik und Leistungselektronik' },
+    ],
+    trends: [
+      'Globale Batterienachfrage +35 % im Jahr 2025 auf > 1,5 TWh (IEA)',
+      'LFP-Chemie verdrängt NMC in Standardfahrzeugen → weniger Ni/Co, mehr Li-Eisenphosphat',
+      'Natrium-Ionen-Zellen als Option für günstige Segmente',
+      'SE-freie Motoren (fremderregt) als Absicherung gegen Magnet-Engpässe',
+    ],
+  },
+  {
+    id: 'storage',
+    name: 'Batteriespeicher (BESS)',
+    icon: '🔋',
+    description: 'Netz- und Gewerbespeicher, fast ausschließlich LFP-Zellen. Laut IEA ein wesentlicher Treiber des Batterie- und Lithiumnachfragewachstums 2025.',
+    demand: [
+      { commodityId: 'lithium', intensity: 3, mechanism: 'LFP-Kathoden' },
+      { commodityId: 'graphite', intensity: 3, mechanism: 'Anoden' },
+      { commodityId: 'copper', intensity: 2, mechanism: 'Stromableiter, Verkabelung, Netzanschluss' },
+      { commodityId: 'manganese', intensity: 1, mechanism: 'Manganhaltige Kathoden (LMFP)' },
+    ],
+    trends: ['Speicherboom stützt Lithiumpreis seit 2. Hälfte 2025 (USGS)', 'Natrium-Ionen als mögliche Alternative im stationären Bereich'],
+  },
+  {
+    id: 'grid',
+    name: 'Stromnetze & Rechenzentren',
+    icon: '⚡',
+    description: 'Übertragungs- und Verteilnetze, Transformatoren, Kabel sowie der Ausbau von KI-Rechenzentren. Kupfer macht laut IEA 10–15 % der Kosten von Transformatoren und Stromkabeln aus.',
+    demand: [
+      { commodityId: 'copper', intensity: 3, mechanism: 'Leitermaterial in Kabeln, Transformatoren, Schaltanlagen' },
+      { commodityId: 'gallium', intensity: 1, mechanism: 'GaN-Leistungselektronik in Server-Netzteilen' },
+      { commodityId: 'germanium', intensity: 2, mechanism: 'Glasfaser für Datennetze' },
+    ],
+    trends: ['Kupfer: größtes absolutes Nachfragewachstum bis 2040 (+7 Mio. t, IEA)', 'Elektrifizierung + KI-Rechenzentren erhöhen Netzinvestitionen'],
+  },
+  {
+    id: 'wind',
+    name: 'Windkraft',
+    icon: '🌬️',
+    description: 'Direktgetriebene Generatoren (v. a. offshore) nutzen große NdFeB-Magnete; Kabel und Generatoren benötigen viel Kupfer.',
+    demand: [
+      { commodityId: 'rare-earths', intensity: 3, mechanism: 'Permanentmagnet-Generatoren' },
+      { commodityId: 'copper', intensity: 3, mechanism: 'Generator, Seekabel, Netzanbindung' },
+      { commodityId: 'manganese', intensity: 1, mechanism: 'Stahl für Turm, Gondel und Fundament' },
+    ],
+    trends: ['Magnetrecycling aus ersten Windturbinen-Generationen wird relevant (IEA)'],
+  },
+  {
+    id: 'solar',
+    name: 'Photovoltaik',
+    icon: '☀️',
+    description: 'Solarmodule und Wechselrichter. 2025 erneut Rekordzubau (IEA). Raumfahrt-Solarzellen basieren auf Germanium-Substraten.',
+    demand: [
+      { commodityId: 'silver', intensity: 3, mechanism: 'Silberpaste für die Zellkontakte; 15 % der US-Silbernutzung 2025 (USGS)' },
+      { commodityId: 'copper', intensity: 2, mechanism: 'Verkabelung, Wechselrichter, Netzanbindung' },
+      { commodityId: 'germanium', intensity: 1, mechanism: 'Substrat für Mehrfach-Solarzellen (Satelliten)' },
+      { commodityId: 'gallium', intensity: 1, mechanism: 'GaAs- und CIGS-Zellen (Nische)' },
+      { commodityId: 'antimony', intensity: 1, mechanism: 'Läutermittel in Glas' },
+    ],
+    trends: ['Solar-PV brach 2025 erneut Rekorde (IEA)', 'Weniger Silber je Zelle: IEA erwartet sinkende PV-Silbernachfrage trotz Zubau (STEPS)'],
+  },
+  {
+    id: 'defense',
+    name: 'Rüstung, Luft- & Raumfahrt',
+    icon: '🛡️',
+    description: 'Munition, Lenkflugkörper, Radar, Nachtsicht, Triebwerke und Panzerung. Viele Anwendungen haben keine gleichwertigen Substitute – daher besonders exponiert gegenüber Exportkontrollen. Steigende Verteidigungsausgaben (NATO, Europa) erhöhen den Bedarf.',
+    demand: [
+      { commodityId: 'antimony', intensity: 3, mechanism: 'Munition (Antimonblei, Zündsätze), Flammschutz' },
+      { commodityId: 'tungsten', intensity: 3, mechanism: 'Wuchtgeschosse, Panzerung, Hartmetall-Werkzeuge' },
+      { commodityId: 'gallium', intensity: 3, mechanism: 'GaN/GaAs-Radar, elektronische Kampfführung, Satellitenkommunikation' },
+      { commodityId: 'germanium', intensity: 3, mechanism: 'Infrarotoptik (Wärmebild, Nachtsicht), Satelliten-Solarzellen' },
+      { commodityId: 'rare-earths', intensity: 2, mechanism: 'SmCo- und NdFeB-Magnete in Lenk- und Antriebssystemen' },
+      { commodityId: 'cobalt', intensity: 2, mechanism: 'Superlegierungen für Flugzeugtriebwerke (51 % des US-Kobaltverbrauchs)' },
+      { commodityId: 'uranium', intensity: 1, mechanism: 'Reaktoren für Schiffsantriebe (U-Boote, Flugzeugträger)' },
+    ],
+    trends: ['IEA: Luftfahrt und Verteidigung hängen von Kobalt, Titan, Wolfram und Yttrium ab', 'Westliche Staaten fördern heimische Sb-, W-, Ga-Projekte (Defense Production Act)'],
+  },
+  {
+    id: 'semis',
+    name: 'Halbleiter & Elektronik',
+    icon: '💾',
+    description: 'Verbindungshalbleiter, Optoelektronik, Kommunikation und Konsumelektronik. Laut IEA treiben Halbleiter, Robotik und KI die nächste Welle des Bedarfs an strategischen Nebenmetallen.',
+    demand: [
+      { commodityId: 'gallium', intensity: 3, mechanism: 'GaAs/GaN-Chips, LEDs, Laserdioden' },
+      { commodityId: 'germanium', intensity: 2, mechanism: 'SiGe-Chips, Germane-Gas, Detektoren' },
+      { commodityId: 'copper', intensity: 2, mechanism: 'Leiterplatten, Verbindungstechnik' },
+      { commodityId: 'cobalt', intensity: 1, mechanism: 'Akkus in Konsumelektronik' },
+      { commodityId: 'lithium', intensity: 1, mechanism: 'Akkus in Konsumelektronik' },
+      { commodityId: 'rare-earths', intensity: 1, mechanism: 'Mikromotoren, Lautsprecher, Festplatten' },
+      { commodityId: 'silver', intensity: 3, mechanism: 'Kontakte, Leiterbahnen, Lote – Elektrik & Elektronik: 25 % der US-Silbernutzung 2025 (USGS)' },
+    ],
+    trends: ['Exportkontrollen auch auf Verarbeitungstechnologie und Ausrüstung (IEA)'],
+  },
+  {
+    id: 'industry',
+    name: 'Bau, Stahl & Maschinenbau',
+    icon: '🏗️',
+    description: 'Klassische Industrienachfrage: Gebäudeinstallation, Edelstahl, Werkzeuge, Flammschutz. Konjunktur- und zinssensibel, v. a. abhängig vom chinesischen Bausektor.',
+    demand: [
+      { commodityId: 'copper', intensity: 3, mechanism: 'Gebäudeinstallation (42 % des US-Kupferverbrauchs)' },
+      { commodityId: 'nickel', intensity: 3, mechanism: 'Edelstahl und Legierungen (> 85 % des US-Verbrauchs)' },
+      { commodityId: 'tungsten', intensity: 3, mechanism: 'Hartmetall für Zerspanung, Bergbau, Bohrtechnik' },
+      { commodityId: 'antimony', intensity: 2, mechanism: 'Flammschutzmittel in Kunststoffen und Textilien' },
+      { commodityId: 'graphite', intensity: 2, mechanism: 'Feuerfestmaterialien, Elektrostahl, Bremsbeläge' },
+      { commodityId: 'manganese', intensity: 3, mechanism: 'Legierungselement in praktisch jedem Stahl (Ferro- und Silicomangan)' },
+      { commodityId: 'silver', intensity: 1, mechanism: 'Hartlöten und Löten, Katalysatoren in der Chemie' },
+    ],
+    trends: ['Nickel: struktureller Marktüberschuss seit 2022 (INSG via USGS)'],
+  },
+  {
+    id: 'nuclear',
+    name: 'Kernenergie',
+    icon: '⚛️',
+    description: 'Kernkraftwerke und die Brennstoffkette aus Konversion, Anreicherung und Brennelementfertigung. Rund 9 % des weltweiten Stroms stammen aus Kernkraft; Rechenzentren und Klimaziele treiben neue Projekte und Laufzeitverlängerungen.',
+    demand: [
+      { commodityId: 'uranium', intensity: 3, mechanism: 'Brennstoff – angereichert auf bis zu 5 % U-235 (HALEU für neue Reaktortypen bis 20 %)' },
+      { commodityId: 'copper', intensity: 1, mechanism: 'Generatoren, Kabel, Netzanbindung' },
+    ],
+    trends: ['WNA-Referenzszenario: Verdopplung der Kernkraftkapazität bis 2040 auf 746 GWe', 'USA und Großbritannien verbieten Importe von russischem Uran'],
+  },
+  {
+    id: 'robotics',
+    name: 'Robotik & Automation',
+    icon: '🤖',
+    description: 'Industrie- und Serviceroboter, Drohnen und humanoide Roboter benötigen kompakte Hochleistungsmotoren und Leistungselektronik.',
+    demand: [
+      { commodityId: 'rare-earths', intensity: 3, mechanism: 'Servomotoren mit NdFeB-Magneten' },
+      { commodityId: 'copper', intensity: 2, mechanism: 'Motoren, Verkabelung' },
+      { commodityId: 'gallium', intensity: 1, mechanism: 'GaN-Motorsteuerungen' },
+    ],
+    trends: ['IEA: Robotik und KI als neue Nachfragequelle für Magnet-SE und Nebenmetalle'],
+  },
+];
+
+export const INDUSTRY_BY_ID: Record<string, Industry> = Object.fromEntries(INDUSTRIES.map((i) => [i.id, i]));

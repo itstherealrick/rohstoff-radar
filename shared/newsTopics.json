@@ -1,0 +1,125 @@
+{
+  "_info": "Suchanfragen für den Newsfeed (Google-News-RSS). 'commodity' verknüpft das Thema mit einem Rohstoff (id aus src/data/commodities). Neue Themen einfach ergänzen.",
+  "topics": [
+    {
+      "id": "copper-en",
+      "commodity": "copper",
+      "lang": "en",
+      "q": "copper (price OR mine OR smelter OR supply OR tariff)"
+    },
+    {
+      "id": "copper-de",
+      "commodity": "copper",
+      "lang": "de",
+      "q": "Kupfer (Preis OR Mine OR Angebot OR Zoll)"
+    },
+    {
+      "id": "lithium-en",
+      "commodity": "lithium",
+      "lang": "en",
+      "q": "lithium (price OR mine OR supply OR battery)"
+    },
+    {
+      "id": "lithium-de",
+      "commodity": "lithium",
+      "lang": "de",
+      "q": "Lithium (Preis OR Abbau OR Batterie)"
+    },
+    {
+      "id": "nickel-en",
+      "commodity": "nickel",
+      "lang": "en",
+      "q": "nickel (Indonesia OR price OR mine OR smelter)"
+    },
+    {
+      "id": "cobalt-en",
+      "commodity": "cobalt",
+      "lang": "en",
+      "q": "cobalt (Congo OR quota OR price OR export)"
+    },
+    {
+      "id": "ree-en",
+      "commodity": "rare-earths",
+      "lang": "en",
+      "q": "\"rare earth\" OR \"rare earths\" (magnet OR export OR China OR price)"
+    },
+    {
+      "id": "ree-de",
+      "commodity": "rare-earths",
+      "lang": "de",
+      "q": "\"Seltene Erden\" OR \"Seltenen Erden\""
+    },
+    {
+      "id": "graphite-en",
+      "commodity": "graphite",
+      "lang": "en",
+      "q": "graphite (anode OR mine OR export OR China)"
+    },
+    {
+      "id": "gallium-en",
+      "commodity": "gallium",
+      "lang": "en",
+      "q": "gallium (export OR China OR supply OR price)"
+    },
+    {
+      "id": "germanium-en",
+      "commodity": "germanium",
+      "lang": "en",
+      "q": "germanium (export OR China OR supply OR price)"
+    },
+    {
+      "id": "antimony-en",
+      "commodity": "antimony",
+      "lang": "en",
+      "q": "antimony (export OR mine OR price OR China)"
+    },
+    {
+      "id": "tungsten-en",
+      "commodity": "tungsten",
+      "lang": "en",
+      "q": "tungsten (export OR mine OR price OR China)"
+    },
+    {
+      "id": "uranium-de",
+      "commodity": "uranium",
+      "lang": "de",
+      "q": "Uran (Preis OR Bergbau OR Anreicherung OR Kernkraft)"
+    },
+    {
+      "id": "uranium-en",
+      "commodity": "uranium",
+      "lang": "en",
+      "q": "uranium (price OR mine OR enrichment OR supply OR Kazatomprom)"
+    },
+    {
+      "id": "manganese-en",
+      "commodity": "manganese",
+      "lang": "en",
+      "q": "manganese (ore OR mine OR price OR battery OR export)"
+    },
+    {
+      "id": "silver-de",
+      "commodity": "silver",
+      "lang": "de",
+      "q": "Silberpreis OR Silber (Mine OR Angebot OR Nachfrage)"
+    },
+    {
+      "id": "silver-en",
+      "commodity": "silver",
+      "lang": "en",
+      "q": "silver (price OR mine OR supply OR solar OR deficit)"
+    },
+    {
+      "id": "geo-en",
+      "commodity": null,
+      "lang": "en",
+      "q": "\"critical minerals\" (China OR export controls OR stockpile OR deal)"
+    },
+    {
+      "id": "geo-de",
+      "commodity": null,
+      "lang": "de",
+      "q": "\"kritische Rohstoffe\" OR Rohstoffabhängigkeit China"
+    }
+  ]
+}
